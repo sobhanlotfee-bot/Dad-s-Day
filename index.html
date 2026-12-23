@@ -18,6 +18,52 @@ section{padding:48px 0}.section-head{display:flex;align-items:end;justify-conten
 footer{border-top:1px solid #ffffff12;text-align:center;padding:28px 0;color:#8294ad;font-size:.85rem;margin-top:35px}
 @media(max-width:760px){header{height:70px}.hero{grid-template-columns:1fr;padding:48px 0 55px;gap:28px}.hero-art{min-height:285px}.cards{grid-template-columns:1fr}.notearea{grid-template-columns:1fr;padding:23px}.section-head{display:block}.navlink{font-size:.78rem;padding:6px 12px}}
 @media print{body{background:white;color:#111}.wrap,header,main>section:not(#card),footer,.printrow{display:none!important}#card{display:block!important;padding:0}.card-preview{background:white;color:#111;border:2px solid #333;box-shadow:none;margin:20px auto}.card-preview p{color:#333}.tiny,.sign{color:#222}.card-preview:before{border-color:#aaa}}
+
+:root{--gold:#f2c66d;--gold2:#ffe5a6}
+.brand span,.eyebrow,.emblem small,.tiny,.sign,.msg small{color:var(--gold)}
+.btn{background:linear-gradient(110deg,#126fe0,#218fff 65%,#dcae4d);box-shadow:0 8px 28px #1687ed30}
+.hero-art{border-color:#80683b;background:linear-gradient(145deg,#172e4b,#111b2b 68%)}
+.hero-art:before,.hero-art:after{border-color:#e8c16a38}
+.orbit{border-color:#e8c16a66}
+.emblem{border-color:#e8c16a99;box-shadow:0 0 55px #168cff38,inset 0 0 35px #e8c16a18}
+.emblem strong{text-shadow:0 0 24px #52bfff,0 0 35px #dcae4d}
+.spark{color:var(--gold)}
+.card:hover{border-color:var(--gold)}
+.ico{background:#dcae4d18;color:var(--gold)}
+.form input:focus,.form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #dcae4d18}
+.btn.ghost{border-color:#80683b}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feature-panel{background:linear-gradient(145deg,#14243a,#0d1728);border:1px solid #55482f;border-radius:20px;padding:24px;min-width:0}
+.feature-panel h3{margin:0 0 8px}.feature-panel p,.hint{color:var(--muted);font-size:.9rem}
+.control{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.control input[type=text],.control input[type=file],.control textarea{max-width:100%;border:1px solid #52627b;border-radius:10px;background:#091322;color:#fff;padding:10px;font:inherit}
+.preview-frame{min-height:220px;border:2px solid #d5ad5c;border-radius:18px;background:radial-gradient(circle,#18385a,#091322);display:grid;place-items:center;overflow:hidden;margin-top:15px;position:relative}
+.preview-frame img{display:none;max-width:100%;max-height:300px;object-fit:contain}
+.preview-frame .placeholder{color:#c6d6e8;text-align:center;padding:25px}
+.surprise-wrap{text-align:center;padding:15px 0}
+.gift{width:142px;height:120px;margin:12px auto 20px;position:relative;cursor:pointer;filter:drop-shadow(0 10px 22px #0008);transition:.3s}
+.gift:hover{transform:translateY(-7px) rotate(-3deg)}
+.gift-box{position:absolute;bottom:0;left:8px;width:126px;height:82px;border-radius:8px;background:linear-gradient(120deg,#126fe0,#0a4b9b);border:2px solid #e6bd64}
+.gift-box:before{content:'';position:absolute;left:51px;top:0;width:20px;height:100%;background:#e8c16a}
+.gift-lid{position:absolute;top:25px;left:0;width:142px;height:25px;border-radius:6px;background:linear-gradient(90deg,#d9a94c,#ffe6a3);z-index:2}
+.gift-bow{position:absolute;top:0;left:51px;width:40px;height:30px;border:8px solid #e8c16a;border-radius:50% 50% 10% 50%;transform:rotate(20deg);z-index:3}
+.surprise-message{display:none;margin:15px auto 0;padding:20px;border:1px solid #d7b25f;border-radius:15px;background:#d7b25f12;max-width:440px}
+.surprise-message.open{display:block;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.medal{width:160px;height:160px;margin:18px auto;border-radius:50%;border:7px double #f2c66d;background:radial-gradient(circle at 35% 25%,#327bbd,#10233b 70%);display:grid;place-content:center;text-align:center;box-shadow:0 0 35px #dcae4d33,0 0 35px #168cff22}
+.medal strong{font-size:1.35rem;color:#ffe5a6;max-width:130px;overflow-wrap:anywhere}
+.medal span{font-size:2rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.memory{border:1px solid #52627b;border-radius:12px;overflow:hidden;background:#081323}
+.memory img{width:100%;height:145px;object-fit:cover;display:block}
+.memory p{padding:8px;margin:0;color:#dce7f5;font-size:.85rem;overflow-wrap:anywhere}
+#recordStatus{color:var(--gold);min-height:24px}
+.audio-player{width:100%;margin-top:12px}
+.particle{position:fixed;z-index:-1;pointer-events:none;color:#e8c16a99;animation:drift 9s linear infinite;opacity:.5}
+@keyframes drift{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(260deg)}}
+@media(max-width:760px){.feature-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.feature-grid{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -35,8 +81,58 @@ footer{border-top:1px solid #ffffff12;text-align:center;padding:28px 0;color:#82
 <section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها فقط در همین مرورگر ذخیره می‌شوند و به سرور ارسال نمی‌شوند.</p><div class="wall" id="wall" aria-live="polite"></div></div>
 <form class="form" id="msgForm"><input id="from" maxlength="45" placeholder="از طرفِ (نام شما)" required><textarea id="words" maxlength="500" placeholder="بابای عزیزم، می‌خواهم به تو بگویم..." required></textarea><button class="btn" type="submit">ثبت پیام ✦</button><div class="status" id="status" role="status"></div></form></div></section>
 <section class="wrap" id="card"><div style="text-align:center"><div class="eyebrow">MADE WITH RESPECT & LOVE</div><h2 class="section-title">یک یادگاری برای قهرمان زندگی</h2></div><div class="card-preview"><div class="tiny">HAPPY FATHER'S DAY</div><h3>بابای عزیزم، روزت مبارک</h3><p>ممنونم برای تمام وقت‌هایی که کنارم بودی، برای قدرت، مهربانی و حمایتت. به داشتن تو افتخار می‌کنم. دوستت دارم.</p><div class="sign">With respect, always.</div></div><div class="printrow"><button class="btn" type="button" onclick="window.print()">چاپ کارت تبریک ⤓</button></div></section>
-</main><footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی</div></footer>
+</main>
+<section class="wrap" id="surprise"><div class="section-head"><div><h2 class="section-title">یه سورپرایز برای بابا 🎁</h2><p class="sub">روی جعبه بزن تا پیام مخفی باز بشه.</p></div></div><div class="feature-panel surprise-wrap"><div class="gift" id="giftButton" role="button" tabindex="0" aria-label="باز کردن جعبه سورپرایز"><div class="gift-bow"></div><div class="gift-lid"></div><div class="gift-box"></div></div><button class="btn" type="button" id="openGift">باز کردن سورپرایز ✨</button><div class="surprise-message" id="surpriseMessage"><h3>بابا، تو قهرمان همیشگی منی! 💙</h3><p>شاید همیشه نگم، اما هر روز بابت بودنت، زحمت‌هات و دلگرمی‌هات ممنونم. دوستت دارم!</p></div></div></section>
+<section class="wrap" id="photo"><div class="section-head"><div><h2 class="section-title">قاب عکس قهرمان من 📸</h2><p class="sub">یک عکس انتخاب کن تا داخل قاب یادگاری نمایش داده بشه.</p></div></div><div class="feature-panel"><div class="control"><input id="dadPhoto" type="file" accept="image/*" aria-label="انتخاب عکس"><button class="btn ghost" type="button" id="clearPhoto">پاک کردن عکس</button></div><div class="preview-frame"><div class="placeholder" id="photoPlaceholder">✦ عکس پدر و خانواده اینجا نمایش داده می‌شه ✦</div><img id="photoPreview" alt="عکس انتخاب‌شده در قاب یادگاری"></div><p class="hint">عکس فقط روی همین دستگاه نمایش داده می‌شود و جایی آپلود نمی‌شود.</p></div></section>
+<section class="wrap" id="award"><div class="section-head"><div><h2 class="section-title">مدال بهترین پدر دنیا 🏅</h2><p class="sub">اسم پدرت رو وارد کن و مدال اختصاصی بساز.</p></div></div><div class="feature-panel" style="text-align:center"><div class="medal"><span>🏆</span><strong id="medalName">بهترین بابا</strong><small>NO. 1 DAD</small></div><div class="control" style="justify-content:center"><input id="dadName" type="text" maxlength="24" placeholder="اسم پدر"><button class="btn" type="button" id="makeMedal">ساخت مدال ✦</button></div></div></section>
+<section class="wrap" id="voice"><div class="section-head"><div><h2 class="section-title">صدای تو برای بابا 🎙️</h2><p class="sub">یک پیام کوتاه ضبط کن و بعد پخشش کن.</p></div></div><div class="feature-panel"><p>برای ضبط، اجازه استفاده از میکروفون لازم است. صدا فقط در همین صفحه نگه داشته می‌شود و به سرور ارسال نمی‌شود.</p><div class="control"><button class="btn" type="button" id="recordBtn">شروع ضبط ●</button><button class="btn ghost" type="button" id="stopBtn" disabled>پایان ضبط ■</button><a class="btn ghost" id="downloadAudio" hidden download="dad-message.webm">دریافت فایل صدا ⤓</a></div><div id="recordStatus" role="status"></div><audio id="audioPlayback" class="audio-player" controls hidden></audio></div></section>
+<section class="wrap" id="memories"><div class="section-head"><div><h2 class="section-title">آلبوم خاطرات ما 🖼️</h2><p class="sub">عکس‌های قشنگ و کپشن‌های خاطره‌انگیز اضافه کن.</p></div></div><div class="feature-panel"><div class="control"><input id="memoryPhoto" type="file" accept="image/*" aria-label="انتخاب عکس خاطره"><input id="memoryCaption" type="text" maxlength="70" placeholder="این خاطره درباره چیه؟"><button class="btn" id="addMemory" type="button">افزودن خاطره +</button></div><p class="hint">حداکثر ۶ عکس کوچک‌شده در حافظه همین مرورگر ذخیره می‌شود.</p><div class="gallery" id="memoryGallery" aria-live="polite"></div><div class="control"><button class="btn ghost" id="clearMemories" type="button">پاک کردن آلبوم</button></div><div class="status" id="memoryStatus" role="status"></div></div></section>
+
+<footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی</div></footer>
 <script>
 const STORE='dads_day_messages_v1';const wall=document.getElementById('wall');function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function all(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}function draw(){wall.innerHTML=all().slice(-6).reverse().map(m=>'<div class="msg"><div>'+safe(m.words)+'</div><small>— '+safe(m.from)+'</small></div>').join('')}document.getElementById('msgForm').addEventListener('submit',e=>{e.preventDefault();const m={from:document.getElementById('from').value.trim(),words:document.getElementById('words').value.trim()};if(!m.from||!m.words)return;const a=all();a.push(m);try{localStorage.setItem(STORE,JSON.stringify(a));e.target.reset();document.getElementById('status').textContent='پیامت ثبت شد؛ ممنون از این همه مهر!';draw()}catch{document.getElementById('status').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.'}});draw();
+
+/* Dad's Day interactive extras */
+(function(){
+ const $=id=>document.getElementById(id);
+ // Surprise box
+ const reveal=()=>{$('surpriseMessage').classList.toggle('open');$('openGift').textContent=$('surpriseMessage').classList.contains('open')?'بستن پیام':'باز کردن سورپرایز ✨'};
+ $('openGift').addEventListener('click',reveal);$('giftButton').addEventListener('click',reveal);$('giftButton').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+ // Photo frame
+ let photoUrl=null;
+ $('dadPhoto').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return; if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);$('photoPreview').src=photoUrl;$('photoPreview').style.display='block';$('photoPlaceholder').style.display='none'});
+ $('clearPhoto').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$('photoPreview').removeAttribute('src');$('photoPreview').style.display='none';$('photoPlaceholder').style.display='block';$('dadPhoto').value=''});
+ // Personalized medal
+ $('makeMedal').addEventListener('click',()=>{$('medalName').textContent=$('dadName').value.trim()||'بهترین بابا'});
+ // Voice recorder
+ let recorder=null,chunks=[],audioUrl=null;
+ $('recordBtn').addEventListener('click',async()=>{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('recordStatus').textContent='ضبط صدا در این مرورگر پشتیبانی نمی‌شود.';return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+   recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);chunks=[];
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);$('audioPlayback').src=audioUrl;$('audioPlayback').hidden=false;$('downloadAudio').href=audioUrl;$('downloadAudio').hidden=false;stream.getTracks().forEach(t=>t.stop());$('recordStatus').textContent='پیامت آماده پخشه؛ می‌تونی فایلش رو هم دریافت کنی.'};
+   recorder.start();$('recordBtn').disabled=true;$('stopBtn').disabled=false;$('recordStatus').textContent='در حال ضبط پیام...';
+  }catch(err){$('recordStatus').textContent='دسترسی به میکروفون داده نشد یا امکان ضبط وجود ندارد.'}
+ });
+ $('stopBtn').addEventListener('click',()=>{if(recorder&&recorder.state!=='inactive'){recorder.stop();$('recordBtn').disabled=false;$('stopBtn').disabled=true}});
+ // Memories: small compressed local images, never uploaded
+ const KEY='dads_day_memories_v1';
+ function readMemories(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+ function drawMemories(){const items=readMemories();$('memoryGallery').innerHTML=items.map((m,i)=>'<article class="memory"><img src="'+m.image+'" alt="خاطره '+(i+1)+'"><p>'+escapeText(m.caption||'یک خاطره قشنگ')+'</p></article>').join('')}
+ function escapeText(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+ $('addMemory').addEventListener('click',()=>{
+  const file=$('memoryPhoto').files&&$('memoryPhoto').files[0];if(!file){$('memoryStatus').textContent='اول یک عکس انتخاب کن.';return}if(!file.type.startsWith('image/')){$('memoryStatus').textContent='فقط فایل عکس قابل استفاده است.';return}
+  if(readMemories().length>=6){$('memoryStatus').textContent='آلبوم پر شده؛ برای افزودن عکس جدید اول یک آلبوم را پاک کن.';return}
+  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,900/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/jpeg',.68);const arr=readMemories();arr.push({image:data,caption:$('memoryCaption').value.trim()});try{localStorage.setItem(KEY,JSON.stringify(arr));drawMemories();$('memoryStatus').textContent='خاطره به آلبوم اضافه شد.';$('memoryPhoto').value='';$('memoryCaption').value=''}catch(e){$('memoryStatus').textContent='حافظه مرورگر پر است؛ چند عکس قبلی را پاک کن.'}};img.onerror=()=>{$('memoryStatus').textContent='خواندن عکس ممکن نشد.'};img.src=reader.result};reader.readAsDataURL(file);
+ });
+ $('clearMemories').addEventListener('click',()=>{if(confirm('همه عکس‌های آلبوم همین مرورگر پاک شوند؟')){localStorage.removeItem(KEY);drawMemories();$('memoryStatus').textContent='آلبوم پاک شد.'}});
+ drawMemories();
+ // Ambient golden/blue particles
+ for(let i=0;i<16;i++){const p=document.createElement('span');p.className='particle';p.textContent=i%3?'✦':'✧';p.style.left=(Math.random()*100)+'%';p.style.animationDelay=(-Math.random()*9)+'s';p.style.animationDuration=(7+Math.random()*7)+'s';p.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(p)}
+})();
+
 </script>
 </body></html>
