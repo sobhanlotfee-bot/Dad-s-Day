@@ -58,12 +58,14 @@ app.post("/messages", rateLimit, async (req, res) => {
   if (!sender || !message || sender.length > 45 || message.length > 500) {
     return res.status(400).json({ error: "نام یا پیام معتبر نیست." });
   }
+  const deleteToken = crypto.randomBytes(32).toString("hex");
+  const tokenHash = crypto.createHash("sha256").update(deleteToken).digest("hex");
   try {
     const result = await pool.query(
-      "INSERT INTO public_messages (sender, message) VALUES ($1, $2) RETURNING id, sender AS \"from\", message AS words, created_at",
-      [sender, message]
+      "INSERT INTO public_messages (sender, message, delete_token_hash) VALUES ($1, $2, $3) RETURNING id, sender AS \"from\", message AS words, created_at",
+      [sender, message, tokenHash]
     );
-    res.status(201).json(result.rows[0]);
+    res.status(201).json({ ...result.rows[0], deleteToken });
   } catch (error) {
     console.error("messages write failed", error);
     res.status(503).json({ error: "ذخیره پیام موقتاً ممکن نیست." });
@@ -73,7 +75,7 @@ app.post("/messages", rateLimit, async (req, res) => {
 app.delete("/messages/:id", rateLimit, async (req, res) => {
   const id = req.params.id;
   const token = req.get("X-Delete-Token") || "";
-  if (!/^\\d+$/.test(id) || !token || token.length > 200) return res.status(400).json({ error: "درخواست حذف معتبر نیست." });
+  if (!/^\d+$/.test(id) || !token || token.length > 200) return res.status(400).json({ error: "درخواست حذف معتبر نیست." });
   try {
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
     const result = await pool.query("DELETE FROM public_messages WHERE id = $1 AND delete_token_hash = $2 RETURNING id", [id, tokenHash]);
