@@ -27,6 +27,15 @@ const pool = new Pool({
 });
 
 const recentPosts = new Map();
+const recentAdminChecks = new Map();
+function adminRateLimit(req, res, next) {
+  const key = req.ip || "unknown";
+  const now = Date.now();
+  const last = recentAdminChecks.get(key) || 0;
+  if (now - last < 5000) return res.status(429).json({ error: "لطفاً چند لحظه صبر کن." });
+  recentAdminChecks.set(key, now);
+  next();
+}
 function rateLimit(req, res, next) {
   const key = req.ip || "unknown";
   const now = Date.now();
@@ -48,7 +57,7 @@ function validAdminToken(token) {
   return supplied.length === configured.length && crypto.timingSafeEqual(supplied, configured);
 }
 
-app.post("/admin/verify", rateLimit, (req, res) => {
+app.post("/admin/verify", adminRateLimit, (req, res) => {
   if (!validAdminToken(req.get("X-Admin-Token") || "")) {
     return res.status(401).json({ error: "رمز مدیریت درست نیست." });
   }
