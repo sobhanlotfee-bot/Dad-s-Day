@@ -3,7 +3,7 @@ const { Pool } = require("pg");
 const crypto = require("crypto");
 
 const app = express();
-app.use(express.json({ limit: "16kb" }));
+app.use(express.json({ limit: "4mb" }));
 
 const allowedOrigin = process.env.ALLOWED_ORIGIN || "https://dadsday.onrender.com";
 app.use((req, res, next) => {
@@ -62,6 +62,62 @@ app.post("/admin/verify", adminRateLimit, (req, res) => {
     return res.status(401).json({ error: "رمز مدیریت درست نیست." });
   }
   res.json({ ok: true });
+});
+
+
+app.get("/site-images", async (_req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, section, data_url, created_at FROM site_images ORDER BY created_at ASC"
+    );
+    res.json(result.rows);
+  } catch (error) {
+    console.error("site images read failed", error);
+    res.status(503).json({ error: "دریافت عکس‌ها موقتاً ممکن نیست." });
+  }
+});
+
+app.post("/admin/site-images", async (req, res) => {
+  if (!validAdminToken(req.get("X-Admin-Token") || "")) {
+    return res.status(401).json({ error: "دسترسی مدیریت لازم است." });
+  }
+  const section = req.body.section;
+  const dataUrl = req.body.dataUrl;
+  if (!["photo", "hero"].includes(section) || typeof dataUrl !== "string") {
+    return res.status(400).json({ error: "اطلاعات عکس معتبر نیست." });
+  }
+  const match = dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
+  if (!match) return res.status(400).json({ error: "فقط عکس JPG، PNG یا WebP قابل قبول است." });
+  const imageBytes = Buffer.from(match[2], "base64");
+  if (!imageBytes.length || imageBytes.length > 2 * 1024 * 1024) {
+    return res.status(413).json({ error: "حجم هر عکس باید کمتر از ۲ مگابایت باشد." });
+  }
+  try {
+    const result = await pool.query(
+      "INSERT INTO site_images (section, data_url) VALUES ($1, $2) RETURNING id, section, data_url, created_at",
+      [section, dataUrl]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error("site image write failed", error);
+    res.status(503).json({ error: "ذخیره عکس موقتاً ممکن نیست." });
+  }
+});
+
+app.delete("/admin/site-images/:id", async (req, res) => {
+  if (!validAdminToken(req.get("X-Admin-Token") || "")) {
+    return res.status(401).json({ error: "دسترسی مدیریت لازم است." });
+  }
+  const id = req.params.id;
+  if (!/^\\d+$/.test(id)) return res.status(400).json({ error: "شناسه عکس معتبر نیست." });
+  try {
+    const result = await pool.query("DELETE FROM site_images WHERE id = $1 RETURNING id", [id]);
+    if (!result.rowCount) return res.status(404).json({ error: "عکس پیدا نشد." });
+    res.json({ ok: true });
+  } catch (error) {
+    console.error("site image delete failed", error);
+    res.status(503).json({ error: "حذف عکس موقتاً ممکن نیست." });
+  }
 });
 
 app.get("/messages", async (_req, res) => {
@@ -133,6 +189,14 @@ async function start() {
     )
   `);
   await pool.query("ALTER TABLE public_messages ADD COLUMN IF NOT EXISTS delete_token_hash TEXT");
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS site_images (
+      id BIGSERIAL PRIMARY KEY,
+      section VARCHAR(20) NOT NULL CHECK (section IN ('photo', 'hero')),
+      data_url TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
   const port = process.env.PORT || 10000;
   app.listen(port, "0.0.0.0", () => console.log(`Dad's Day API listening on ${port}`));
 }
