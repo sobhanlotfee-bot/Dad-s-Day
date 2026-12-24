@@ -1,0 +1,89 @@
+const express = require("express");
+const { Pool } = require("pg");
+
+const app = express();
+app.use(express.json({ limit: "16kb" }));
+
+const allowedOrigin = process.env.ALLOWED_ORIGIN || "https://dadsday.onrender.com";
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (!origin || origin === allowedOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("localhost")
+    ? { rejectUnauthorized: false }
+    : false,
+  max: 5,
+});
+
+const recentPosts = new Map();
+function rateLimit(req, res, next) {
+  const key = req.ip || "unknown";
+  const now = Date.now();
+  const last = recentPosts.get(key) || 0;
+  if (now - last < 5000) {
+    return res.status(429).json({ error: "لطفاً چند لحظه صبر کن." });
+  }
+  recentPosts.set(key, now);
+  next();
+}
+
+app.get("/health", (_req, res) => res.json({ ok: true }));
+
+app.get("/messages", async (_req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, sender AS \"from\", message AS words, created_at FROM public_messages ORDER BY created_at DESC LIMIT 100"
+    );
+    res.json(result.rows);
+  } catch (error) {
+    console.error("messages read failed", error);
+    res.status(503).json({ error: "دریافت پیام‌ها موقتاً ممکن نیست." });
+  }
+});
+
+app.post("/messages", rateLimit, async (req, res) => {
+  const sender = typeof req.body.from === "string" ? req.body.from.trim() : "";
+  const message = typeof req.body.words === "string" ? req.body.words.trim() : "";
+  if (!sender || !message || sender.length > 45 || message.length > 500) {
+    return res.status(400).json({ error: "نام یا پیام معتبر نیست." });
+  }
+  try {
+    const result = await pool.query(
+      "INSERT INTO public_messages (sender, message) VALUES ($1, $2) RETURNING id, sender AS \"from\", message AS words, created_at",
+      [sender, message]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error("messages write failed", error);
+    res.status(503).json({ error: "ذخیره پیام موقتاً ممکن نیست." });
+  }
+});
+
+async function start() {
+  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS public_messages (
+      id BIGSERIAL PRIMARY KEY,
+      sender VARCHAR(45) NOT NULL,
+      message VARCHAR(500) NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  const port = process.env.PORT || 10000;
+  app.listen(port, "0.0.0.0", () => console.log(`Dad's Day API listening on ${port}`));
+}
+
+start().catch(error => {
+  console.error("API startup failed", error);
+  process.exit(1);
+});
