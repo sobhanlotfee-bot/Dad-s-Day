@@ -48,7 +48,7 @@ function validAdminToken(token) {
   return supplied.length === configured.length && crypto.timingSafeEqual(supplied, configured);
 }
 
-app.post("/admin/verify", (req, res) => {
+app.post("/admin/verify", rateLimit, (req, res) => {
   if (!validAdminToken(req.get("X-Admin-Token") || "")) {
     return res.status(401).json({ error: "رمز مدیریت درست نیست." });
   }
