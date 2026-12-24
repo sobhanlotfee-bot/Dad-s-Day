@@ -275,9 +275,10 @@ function renderSiteImages(){
  const heroItems=siteImages.filter(item=>item.section==='hero');
  const galleryItems=siteImages.filter(item=>item.section==='gallery');
  const memoriesCard=document.querySelector('#memories .art-two');
+ const heroMemoryCard=document.querySelector('#memories .art-three');
  const adventureCard=document.querySelector('#memories .art-four');
  // Restore the original artwork first, so updates/removals never leave stale photos.
- [[memoriesCard,'🌅'],[adventureCard,'🚲']].forEach(([card,emoji])=>{
+ [[memoriesCard,'🌅'],[heroMemoryCard,'🧡'],[adventureCard,'🚲']].forEach(([card,emoji])=>{
   if(card&&!card.querySelector('span')){
    const oldImage=card.querySelector('img');
    if(oldImage){const icon=document.createElement('span');icon.textContent=emoji;oldImage.replaceWith(icon);}
@@ -308,6 +309,13 @@ function renderSiteImages(){
   const icon=memoriesCard.querySelector('span');
   if(icon){
    const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[0].data_url;img.alt='لحظه‌های فراموش‌نشدنی';img.loading='lazy';
+   icon.replaceWith(img);
+  }
+ }
+ if(galleryItems.length&&heroMemoryCard){
+  const icon=heroMemoryCard.querySelector('span');
+  if(icon){
+   const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[galleryItems.length-1].data_url;img.alt='قهرمان همیشگی';img.loading='lazy';
    icon.replaceWith(img);
   }
  }
