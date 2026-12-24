@@ -41,7 +41,7 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 <article class="card"><div class="ico">🛡️</div><h3>پشت و پناه</h3><p>برای تمام وقت‌هایی که حمایتمان کردی و باعث شدی با خیال راحت جلو برویم.</p></article>
 <article class="card"><div class="ico">★</div><h3>الگوی همیشگی</h3><p>بعضی درس‌ها را نه با حرف، که با رفتار و زندگی‌ات به ما یاد دادی.</p></article>
 </div></section>
-<section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها فقط در همین مرورگر ذخیره می‌شوند و به سرور ارسال نمی‌شوند.</p><div class="wall" id="wall" aria-live="polite"></div></div>
+<section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها در دفتر عمومی ذخیره می‌شوند و برای همه بازدیدکنندگان قابل مشاهده‌اند.</p><div class="wall" id="wall" aria-live="polite"></div></div>
 <form class="form" id="msgForm"><input id="from" maxlength="45" placeholder="از طرفِ (نام شما)" required><textarea id="words" maxlength="500" placeholder="بابای عزیزم، می‌خواهم به تو بگویم..." required></textarea><button class="btn" type="submit">ثبت پیام ✦</button><div class="status" id="status" role="status"></div></form></div></section>
 <section class="wrap" id="card"><div style="text-align:center"><div class="eyebrow">MADE WITH RESPECT & LOVE</div><h2 class="section-title">یک یادگاری برای قهرمان زندگی</h2></div><div class="card-preview"><div class="tiny">HAPPY FATHER'S DAY</div><h3>بابای عزیزم، روزت مبارک</h3><p>ممنونم برای تمام وقت‌هایی که کنارم بودی، برای قدرت، مهربانی و حمایتت. به داشتن تو افتخار می‌کنم. دوستت دارم.</p><div class="sign">With respect, always.</div></div><div class="printrow"><button class="btn" type="button" onclick="window.print()">چاپ کارت تبریک ⤓</button></div></section>
 </main>
@@ -62,6 +62,8 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 const API='https://dadsday-shared-api.onrender.com';
 const wall=document.getElementById('wall');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getDeleteTokens(){try{return JSON.parse(localStorage.getItem("dadMessageDeleteTokens")||"{}")}catch{return {}}}
+function saveDeleteToken(id,token){const tokens=getDeleteTokens();tokens[id]=token;localStorage.setItem("dadMessageDeleteTokens",JSON.stringify(tokens))}
 async function draw(){
   wall.innerHTML='<div class="msg">در حال دریافت پیام‌ها...</div>';
   try{
