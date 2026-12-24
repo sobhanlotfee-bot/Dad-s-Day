@@ -41,7 +41,16 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 <article class="card"><div class="ico">🛡️</div><h3>پشت و پناه</h3><p>برای تمام وقت‌هایی که حمایتمان کردی و باعث شدی با خیال راحت جلو برویم.</p></article>
 <article class="card"><div class="ico">★</div><h3>الگوی همیشگی</h3><p>بعضی درس‌ها را نه با حرف، که با رفتار و زندگی‌ات به ما یاد دادی.</p></article>
 </div></section>
-<section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها در دفتر عمومی ذخیره می‌شوند و برای همه بازدیدکنندگان قابل مشاهده‌اند.</p><div class="wall" id="wall" aria-live="polite"></div></div>
+<section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها در دفتر عمومی ذخیره می‌شوند و برای همه بازدیدکنندگان قابل مشاهده‌اند.</p><div class="wall" id="wall" aria-live="polite"></div>
+<div style="margin-top:14px;padding:13px;border:1px dashed #b8ddeb;border-radius:17px;background:#f8fdff">
+  <small style="display:block;color:#63809a;margin-bottom:7px">مدیریت سایت · فقط مدیر</small>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت" style="min-width:0;flex:1;border:1px solid #c7e4f3;border-radius:14px;padding:9px 12px">
+    <button class="btn ghost" id="enableAdmin" type="button">فعال‌سازی مدیریت</button>
+    <button class="btn ghost" id="disableAdmin" type="button" hidden>خروج از مدیریت</button>
+  </div>
+  <div class="status" id="adminStatus" role="status"></div>
+</div></div>
 <form class="form" id="msgForm"><input id="from" maxlength="45" placeholder="از طرفِ (نام شما)" required><textarea id="words" maxlength="500" placeholder="بابای عزیزم، می‌خواهم به تو بگویم..." required></textarea><button class="btn" type="submit">ثبت پیام ✦</button><div class="status" id="status" role="status"></div></form></div></section>
 <section class="wrap" id="card"><div style="text-align:center"><div class="eyebrow">MADE WITH RESPECT & LOVE</div><h2 class="section-title">یک یادگاری برای قهرمان زندگی</h2></div><div class="card-preview"><div class="tiny">HAPPY FATHER'S DAY</div><h3>بابای عزیزم، روزت مبارک</h3><p>ممنونم برای تمام وقت‌هایی که کنارم بودی، برای قدرت، مهربانی و حمایتت. به داشتن تو افتخار می‌کنم. دوستت دارم.</p><div class="sign">With respect, always.</div></div><div class="printrow"><button class="btn" type="button" onclick="window.print()">چاپ کارت تبریک ⤓</button></div></section>
 </main>
@@ -61,6 +70,7 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 <script>
 const API='https://dadsday-shared-api.onrender.com';
 const wall=document.getElementById('wall');
+let adminToken="";
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getDeleteTokens(){try{return JSON.parse(localStorage.getItem("dadMessageDeleteTokens")||"{}")}catch{return {}}}
 function saveDeleteToken(id,token){const tokens=getDeleteTokens();tokens[id]=token;localStorage.setItem("dadMessageDeleteTokens",JSON.stringify(tokens))}
@@ -71,17 +81,23 @@ async function draw(){
     if(!response.ok) throw new Error('load failed');
     const messages=await response.json();
     const tokens=getDeleteTokens();
-    wall.innerHTML=messages.slice(0,100).map(m=>'<div class="msg"><div>'+safe(m.words)+'</div><div class="msg-head"><small>— '+safe(m.from)+'</small>'+(tokens[m.id]?'<button class="delete-msg" type="button" data-message-id="'+safe(m.id)+'">حذف پیام</button>':'')+'</div></div>').join('') || '<div class="msg">هنوز پیامی ثبت نشده؛ اولین پیام را بنویس!</div>';
+    wall.innerHTML=messages.slice(0,100).map(m=>'<div class="msg"><div>'+safe(m.words)+'</div><div class="msg-head"><small>— '+safe(m.from)+'</small>'+(tokens[m.id]||adminToken?'<button class="delete-msg" type="button" data-message-id="'+safe(m.id)+'">حذف پیام</button>':'')+'</div></div>').join('') || '<div class="msg">هنوز پیامی ثبت نشده؛ اولین پیام را بنویس!</div>';
   }catch{
     wall.innerHTML='<div class="msg">اتصال به دفتر پیام‌ها موقتاً برقرار نشد. کمی بعد دوباره امتحان کن.</div>';
   }
 }
 wall.addEventListener("click",async e=>{
   const button=e.target.closest(".delete-msg");if(!button)return;
-  const id=button.dataset.messageId;const tokens=getDeleteTokens();if(!tokens[id])return;
+  const id=button.dataset.messageId;const tokens=getDeleteTokens();const ownToken=tokens[id]||"";
+  if(!adminToken&&!ownToken)return;
   if(!confirm("این پیام حذف شود؟"))return;button.disabled=true;
-  try{const response=await fetch(API+"/messages/"+encodeURIComponent(id),{method:"DELETE",headers:{"X-Delete-Token":tokens[id]}});const result=await response.json();if(!response.ok)throw new Error(result.error||"حذف پیام ممکن نشد.");delete tokens[id];localStorage.setItem("dadMessageDeleteTokens",JSON.stringify(tokens));await draw();document.getElementById("status").textContent="پیام حذف شد."}
-  catch(error){button.disabled=false;document.getElementById("status").textContent=error.message||"حذف پیام ممکن نشد."}
+  try{
+    const headers={};if(adminToken)headers["X-Admin-Token"]=adminToken;else headers["X-Delete-Token"]=ownToken;
+    const response=await fetch(API+"/messages/"+encodeURIComponent(id),{method:"DELETE",headers});
+    const result=await response.json();if(!response.ok)throw new Error(result.error||"حذف پیام ممکن نشد.");
+    delete tokens[id];localStorage.setItem("dadMessageDeleteTokens",JSON.stringify(tokens));
+    await draw();document.getElementById("status").textContent="پیام حذف شد.";
+  }catch(error){button.disabled=false;document.getElementById("status").textContent=error.message||"حذف پیام ممکن نشد."}
 });
 document.getElementById('msgForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -100,6 +116,28 @@ document.getElementById('msgForm').addEventListener('submit',async e=>{
   finally{submit.disabled=false;}
 });
 draw();
+document.getElementById("enableAdmin").addEventListener("click",async()=>{
+  const field=document.getElementById("adminPassword");
+  const status=document.getElementById("adminStatus");
+  const candidate=field.value;
+  if(!candidate){status.textContent="رمز مدیریت را وارد کن.";return;}
+  const button=document.getElementById("enableAdmin");button.disabled=true;status.textContent="در حال بررسی رمز...";
+  try{
+    const response=await fetch(API+"/admin/verify",{method:"POST",headers:{"X-Admin-Token":candidate}});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"تأیید رمز انجام نشد.");
+    adminToken=candidate;field.value="";field.disabled=true;button.hidden=true;
+    document.getElementById("disableAdmin").hidden=false;
+    status.textContent="مدیریت فعال شد؛ حالا دکمه حذف برای همه پیام‌ها نمایش داده می‌شود.";
+    await draw();
+  }catch(error){status.textContent=error.message||"ارتباط با سرور برقرار نشد.";}
+  finally{button.disabled=false;}
+});
+document.getElementById("disableAdmin").addEventListener("click",()=>{
+  adminToken="";document.getElementById("adminPassword").disabled=false;
+  document.getElementById("enableAdmin").hidden=false;document.getElementById("disableAdmin").hidden=true;
+  document.getElementById("adminStatus").textContent="از حالت مدیریت خارج شدی.";draw();
+});
 (function(){const $=id=>document.getElementById(id);
 $('openGift').addEventListener('click',()=>{$('surpriseMessage').classList.toggle('open');$('openGift').textContent=$('surpriseMessage').classList.contains('open')?'بستن پیام':'باز کردن سورپرایز ✨'});
 const medalInput=$('dadName'),medalLabel=$('medalName'),medalStatus=$('medalStatus');
