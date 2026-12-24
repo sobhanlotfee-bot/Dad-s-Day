@@ -109,7 +109,7 @@ app.delete("/admin/site-images/:id", async (req, res) => {
     return res.status(401).json({ error: "دسترسی مدیریت لازم است." });
   }
   const id = req.params.id;
-  if (!/^\\d+$/.test(id)) return res.status(400).json({ error: "شناسه عکس معتبر نیست." });
+  if (!/^\d+$/.test(id)) return res.status(400).json({ error: "شناسه عکس معتبر نیست." });
   try {
     const result = await pool.query("DELETE FROM site_images WHERE id = $1 RETURNING id", [id]);
     if (!result.rowCount) return res.status(404).json({ error: "عکس پیدا نشد." });
