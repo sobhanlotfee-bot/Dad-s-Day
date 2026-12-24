@@ -59,12 +59,37 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 <section class="wrap" id="hero-zone"><div class="section-head"><div><h2 class="section-title">قهرمان زندگی من 🌌</h2><p class="sub">بعضی قهرمان‌ها شنل ندارند؛ فقط بابا صدایشان می‌کنیم.</p></div></div><div class="hero-banner"><span>✦</span><h2>قهرمان واقعی همیشه پدره.</h2><p>قدرت، مهربانی و حضورت، چراغ راه خانواده است.</p><span>✧　💙　✧</span></div></section>
 <section class="wrap" id="fireworks"><div class="section-head"><div><h2 class="section-title">جشن نور و شادی 🎆</h2><p class="sub">با زدن دکمه، آسمان سایت رو روشن کن.</p></div></div><div class="feature-panel celebration"><div id="fireworkStage">✨ آماده‌ایم جشن بگیریم؟ ✨</div><button class="btn" id="launchFireworks" type="button">شروع آتش‌بازی 🎆</button></div></section><footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی</div></footer>
 <script>
-const STORE='dads_day_messages_v1';
+const API='https://dadsday-shared-api.onrender.com';
 const wall=document.getElementById('wall');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function all(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
-function draw(){wall.innerHTML=all().slice(-6).reverse().map(m=>'<div class="msg"><div>'+safe(m.words)+'</div><small>— '+safe(m.from)+'</small></div>').join('')}
-document.getElementById('msgForm').addEventListener('submit',e=>{e.preventDefault();const m={from:document.getElementById('from').value.trim(),words:document.getElementById('words').value.trim()};if(!m.from||!m.words)return;const a=all();a.push(m);try{localStorage.setItem(STORE,JSON.stringify(a));e.target.reset();document.getElementById('status').textContent='پیامت ثبت شد؛ ممنون از این همه مهر!';draw()}catch{document.getElementById('status').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.'}});draw();
+async function draw(){
+  wall.innerHTML='<div class="msg">در حال دریافت پیام‌ها...</div>';
+  try{
+    const response=await fetch(API+'/messages');
+    if(!response.ok) throw new Error('load failed');
+    const messages=await response.json();
+    wall.innerHTML=messages.slice(0,6).map(m=>'<div class="msg"><div>'+safe(m.words)+'</div><small>— '+safe(m.from)+'</small></div>').join('') || '<div class="msg">هنوز پیامی ثبت نشده؛ اولین پیام را بنویس!</div>';
+  }catch{
+    wall.innerHTML='<div class="msg">اتصال به دفتر پیام‌ها موقتاً برقرار نشد. کمی بعد دوباره امتحان کن.</div>';
+  }
+}
+document.getElementById('msgForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const m={from:document.getElementById('from').value.trim(),words:document.getElementById('words').value.trim()};
+  const status=document.getElementById('status');
+  if(!m.from||!m.words)return;
+  const submit=form.querySelector('button[type="submit"]');
+  submit.disabled=true; status.textContent='در حال ذخیره پیام...';
+  try{
+    const response=await fetch(API+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'save failed');
+    form.reset();status.textContent='پیامت برای همه ثبت شد؛ ممنون از این همه مهر!';await draw();
+  }catch(error){status.textContent=error.message==='Failed to fetch'?'سرور پیام‌ها هنوز آماده نیست؛ کمی بعد دوباره امتحان کن.':(error.message||'ذخیره پیام ممکن نشد.');}
+  finally{submit.disabled=false;}
+});
+draw();
 (function(){const $=id=>document.getElementById(id);
 $('openGift').addEventListener('click',()=>{$('surpriseMessage').classList.toggle('open');$('openGift').textContent=$('surpriseMessage').classList.contains('open')?'بستن پیام':'باز کردن سورپرایز ✨'});
 $('makeMedal').addEventListener('click',()=>{$('medalName').textContent=$('dadName').value.trim()||'بهترین بابا'});
