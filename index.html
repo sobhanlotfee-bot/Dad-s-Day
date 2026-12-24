@@ -47,9 +47,7 @@ body.admin-open{overflow:hidden}
 <article class="card"><div class="ico">🛡️</div><h3>پشت و پناه</h3><p>برای تمام وقت‌هایی که حمایتمان کردی و باعث شدی با خیال راحت جلو برویم.</p></article>
 <article class="card"><div class="ico">★</div><h3>الگوی همیشگی</h3><p>بعضی درس‌ها را نه با حرف، که با رفتار و زندگی‌ات به ما یاد دادی.</p></article>
 </div></section>
-<section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها در دفتر عمومی ذخیره می‌شوند و برای همه بازدیدکنندگان قابل مشاهده‌اند.</p><div class="wall" id="wall" aria-live="polite"></div>
-</div>
-<form class="form" id="msgForm"><input id="from" maxlength="45" placeholder="از طرفِ (نام شما)" required><textarea id="words" maxlength="500" placeholder="بابای عزیزم، می‌خواهم به تو بگویم..." required></textarea><button class="btn" type="submit">ثبت پیام ✦</button><div class="status" id="status" role="status"></div></form></div></section>
+<section class="wrap" id="message"><div class="feature-panel" style="max-width:760px;margin:auto"><h2 class="section-title">حرفت رو به بابا بگو</h2><textarea id="personalNote" maxlength="5000" aria-label="متن شما" placeholder="متنت رو اینجا بنویس..." style="width:100%;min-height:220px;border:1px solid #c7e4f3;border-radius:17px;padding:14px 16px;font:inherit;background:#fff;color:var(--ink);outline:none;resize:vertical"></textarea></div></section>
 <section class="wrap" id="card"><div style="text-align:center"><div class="eyebrow">MADE WITH RESPECT & LOVE</div><h2 class="section-title">یک یادگاری برای قهرمان زندگی</h2></div><div class="card-preview"><div class="tiny">HAPPY FATHER'S DAY</div><h3>بابای عزیزم، روزت مبارک</h3><p>ممنونم برای تمام وقت‌هایی که کنارم بودی، برای قدرت، مهربانی و حمایتت. به داشتن تو افتخار می‌کنم. دوستت دارم.</p><div class="sign">With respect, always.</div></div><div class="printrow"><button class="btn" type="button" onclick="window.print()">چاپ کارت تبریک ⤓</button></div></section>
 </main>
 <section class="wrap" id="surprise"><div class="section-head"><div><h2 class="section-title">یه سورپرایز برای بابا 🎁</h2><p class="sub">روی جعبه بزن تا پیام مخفی باز بشه.</p></div></div><div class="feature-panel surprise-wrap"><div class="gift" id="giftButton" role="button" tabindex="0" aria-label="باز کردن جعبه سورپرایز"><div class="gift-bow"></div><div class="gift-lid"></div><div class="gift-box"></div></div><button class="btn" type="button" id="openGift">باز کردن سورپرایز ✨</button><div class="surprise-message" id="surpriseMessage"><h3>بابا، تو قهرمان همیشگی منی! 💙</h3><p>شاید همیشه نگم، اما هر روز بابت بودنت، زحمت‌هات و دلگرمی‌هات ممنونم. دوستت دارم!</p></div></div></section>
@@ -64,98 +62,13 @@ body.admin-open{overflow:hidden}
 <section class="wrap" id="games"><div class="section-head"><div><h2 class="section-title">بازی‌های دورهمی 🎲</h2><p class="sub">یک بازی سریع انتخاب کنید و بخندید.</p></div></div><div class="feature-grid"><div class="feature-panel"><div class="ico">🎭</div><h3>پانتومیم فوری</h3><p id="mimePrompt">برای دریافت موضوع آماده کلیک کن.</p><button class="btn" id="newMime" type="button">موضوع جدید</button></div><div class="feature-panel"><div class="ico">🤔</div><h3>چی تو ذهنمه؟</h3><p id="guessPrompt">یک نفر چیزی را در ذهنش انتخاب کند؛ بقیه با سؤال بله/خیر حدس بزنند.</p><button class="btn ghost" id="guessTip" type="button">راهنمایی تصادفی</button></div><div class="feature-panel"><div class="ico">😂</div><h3>نخند، اگه می‌تونی!</h3><p>هر نفر ۲۰ ثانیه فرصت دارد بقیه را بخنداند؛ بدون اذیت.</p><button class="btn ghost" id="laughStart" type="button">شروع شمارش ۲۰ ثانیه‌ای</button><p class="status" id="laughTimer"></p></div></div></section>
 <section class="wrap" id="random-love"><div class="section-head"><div><h2 class="section-title">یک جمله قشنگ برای خانواده 💬</h2><p class="sub">هر بار یک پیام تازه.</p></div></div><div class="feature-panel random-quote"><p id="familyQuote">خانواده یعنی جایی که همیشه برای هم جا داریم. 💛</p><button class="btn" id="newQuote" type="button">یک جمله دیگه ✨</button></div></section>
 <section class="wrap" id="hero-zone"><div class="section-head"><div><h2 class="section-title">قهرمان زندگی من 🌌</h2><p class="sub">بعضی قهرمان‌ها شنل ندارند؛ فقط بابا صدایشان می‌کنیم.</p></div></div><div class="hero-banner"><span>✦</span><h2>قهرمان واقعی همیشه پدره.</h2><p>قدرت، مهربانی و حضورت، چراغ راه خانواده است.</p><span>✧　💙　✧</span></div></section>
-<section class="wrap" id="fireworks"><div class="section-head"><div><h2 class="section-title">جشن نور و شادی 🎆</h2><p class="sub">با زدن دکمه، آسمان سایت رو روشن کن.</p></div></div><div class="feature-panel celebration"><div id="fireworkStage">✨ آماده‌ایم جشن بگیریم؟ ✨</div><button class="btn" id="launchFireworks" type="button">شروع آتش‌بازی 🎆</button></div></section><footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی <button id="adminTrigger" type="button" aria-label="ورود مدیر" title="ورود مدیر" style="margin-right:9px;border:0;background:transparent;color:#9bb2c1;opacity:.38;font-size:13px;cursor:pointer;padding:4px">⚙</button></div></footer>
-<div id="adminModal" class="admin-modal" hidden>
-  <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <button id="closeAdminModal" class="admin-close" type="button" aria-label="بستن">×</button>
-    <div class="ico" style="margin:0 auto 12px">🔐</div>
-    <h3 id="adminTitle" style="text-align:center;margin:0 0 12px">ورود مدیر سایت</h3>
-    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت">
-    <div class="control" style="justify-content:center">
-      <button class="btn" id="enableAdmin" type="button">ورود</button>
-      <button class="btn ghost" id="disableAdmin" type="button" hidden>خروج از مدیریت</button>
-    </div>
-    <div class="status" id="adminStatus" role="status" style="text-align:center;margin-top:8px"></div>
-  </div>
-</div>
+<footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی</div></footer>
 <script>
-const API='https://dadsday-shared-api.onrender.com';
-const wall=document.getElementById('wall');
-let adminToken="";
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function getDeleteTokens(){try{return JSON.parse(localStorage.getItem("dadMessageDeleteTokens")||"{}")}catch{return {}}}
-function saveDeleteToken(id,token){const tokens=getDeleteTokens();tokens[id]=token;localStorage.setItem("dadMessageDeleteTokens",JSON.stringify(tokens))}
-async function draw(){
-  wall.innerHTML='<div class="msg">در حال دریافت پیام‌ها...</div>';
-  try{
-    const response=await fetch(API+'/messages');
-    if(!response.ok) throw new Error('load failed');
-    const messages=await response.json();
-    const tokens=getDeleteTokens();
-    wall.innerHTML=messages.slice(0,100).map(m=>'<div class="msg"><div>'+safe(m.words)+'</div><div class="msg-head"><small>— '+safe(m.from)+'</small>'+(tokens[m.id]||adminToken?'<button class="delete-msg" type="button" data-message-id="'+safe(m.id)+'">حذف پیام</button>':'')+'</div></div>').join('') || '<div class="msg">هنوز پیامی ثبت نشده؛ اولین پیام را بنویس!</div>';
-  }catch{
-    wall.innerHTML='<div class="msg">اتصال به دفتر پیام‌ها موقتاً برقرار نشد. کمی بعد دوباره امتحان کن.</div>';
-  }
-}
-wall.addEventListener("click",async e=>{
-  const button=e.target.closest(".delete-msg");if(!button)return;
-  const id=button.dataset.messageId;const tokens=getDeleteTokens();const ownToken=tokens[id]||"";
-  if(!adminToken&&!ownToken)return;
-  if(!confirm("این پیام حذف شود؟"))return;button.disabled=true;
-  try{
-    const headers={};if(adminToken)headers["X-Admin-Token"]=adminToken;else headers["X-Delete-Token"]=ownToken;
-    const response=await fetch(API+"/messages/"+encodeURIComponent(id),{method:"DELETE",headers});
-    const result=await response.json();if(!response.ok)throw new Error(result.error||"حذف پیام ممکن نشد.");
-    delete tokens[id];localStorage.setItem("dadMessageDeleteTokens",JSON.stringify(tokens));
-    await draw();document.getElementById("status").textContent="پیام حذف شد.";
-  }catch(error){button.disabled=false;document.getElementById("status").textContent=error.message||"حذف پیام ممکن نشد."}
-});
-document.getElementById('msgForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.currentTarget;
-  const m={from:document.getElementById('from').value.trim(),words:document.getElementById('words').value.trim()};
-  const status=document.getElementById('status');
-  if(!m.from||!m.words)return;
-  const submit=form.querySelector('button[type="submit"]');
-  submit.disabled=true; status.textContent='در حال ذخیره پیام...';
-  try{
-    const response=await fetch(API+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});
-    const result=await response.json();
-    if(!response.ok) throw new Error(result.error||'save failed');
-    form.reset();if(result.deleteToken)saveDeleteToken(result.id,result.deleteToken);status.textContent='پیامت برای همه ثبت شد؛ ممنون از این همه مهر!';await draw();
-  }catch(error){status.textContent=error.message==='Failed to fetch'?'سرور پیام‌ها هنوز آماده نیست؛ کمی بعد دوباره امتحان کن.':(error.message||'ذخیره پیام ممکن نشد.');}
-  finally{submit.disabled=false;}
-});
-draw();
-const adminModal=document.getElementById("adminModal");
-document.getElementById("adminTrigger").addEventListener("click",()=>{adminModal.hidden=false;document.body.classList.add("admin-open");if(adminToken){document.getElementById("adminStatus").textContent="مدیریت فعال است.";document.getElementById("disableAdmin").hidden=false;document.getElementById("enableAdmin").hidden=true;}else setTimeout(()=>document.getElementById("adminPassword").focus(),50);});
-function closeAdminModal(){adminModal.hidden=true;document.body.classList.remove("admin-open");}
-document.getElementById("closeAdminModal").addEventListener("click",closeAdminModal);
-adminModal.addEventListener("click",e=>{if(e.target===adminModal)closeAdminModal();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!adminModal.hidden)closeAdminModal();});
-document.getElementById("enableAdmin").addEventListener("click",async()=>{
-  const field=document.getElementById("adminPassword");
-  const status=document.getElementById("adminStatus");
-  const candidate=field.value;
-  if(!candidate){status.textContent="رمز مدیریت را وارد کن.";return;}
-  const button=document.getElementById("enableAdmin");button.disabled=true;status.textContent="در حال بررسی رمز...";
-  try{
-    const response=await fetch(API+"/admin/verify",{method:"POST",headers:{"X-Admin-Token":candidate}});
-    const result=await response.json();
-    if(!response.ok)throw new Error(result.error||"تأیید رمز انجام نشد.");
-    adminToken=candidate;field.value="";field.disabled=true;button.hidden=true;
-    document.getElementById("disableAdmin").hidden=false;
-    status.textContent="مدیریت فعال شد؛ حالا دکمه حذف برای همه پیام‌ها نمایش داده می‌شود.";
-    await draw();closeAdminModal();
-  }catch(error){status.textContent=error.message||"ارتباط با سرور برقرار نشد.";}
-  finally{button.disabled=false;}
-});
-document.getElementById("disableAdmin").addEventListener("click",()=>{
-  adminToken="";document.getElementById("adminPassword").disabled=false;
-  document.getElementById("enableAdmin").hidden=false;document.getElementById("disableAdmin").hidden=true;
-  document.getElementById("adminStatus").textContent="از حالت مدیریت خارج شدی.";document.getElementById("adminPassword").value="";draw();
-});
 (function(){const $=id=>document.getElementById(id);
+const personalNote=$('personalNote');
+try{personalNote.value=localStorage.getItem('dadPersonalNote')||''}catch(e){}
+personalNote.addEventListener('input',()=>{try{localStorage.setItem('dadPersonalNote',personalNote.value)}catch(e){}});
+
 $('openGift').addEventListener('click',()=>{$('surpriseMessage').classList.toggle('open');$('openGift').textContent=$('surpriseMessage').classList.contains('open')?'بستن پیام':'باز کردن سورپرایز ✨'});
 const medalInput=$('dadName'),medalLabel=$('medalName'),medalStatus=$('medalStatus');
  const applyMedalName=()=>{const name=medalInput.value.trim()||'بهترین بابا';medalLabel.textContent=name;try{localStorage.setItem('dadMedalName',medalInput.value.trim())}catch(e){}return name};
