@@ -1,5 +1,6 @@
 const express = require("express");
 const { Pool } = require("pg");
+const crypto = require("crypto");
 
 const app = express();
 app.use(express.json({ limit: "16kb" }));
@@ -10,8 +11,8 @@ app.use((req, res, next) => {
   if (!origin || origin === allowedOrigin) {
     res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
     res.setHeader("Vary", "Origin");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Delete-Token");
   }
   if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
@@ -69,6 +70,21 @@ app.post("/messages", rateLimit, async (req, res) => {
   }
 });
 
+app.delete("/messages/:id", rateLimit, async (req, res) => {
+  const id = req.params.id;
+  const token = req.get("X-Delete-Token") || "";
+  if (!/^\\d+$/.test(id) || !token || token.length > 200) return res.status(400).json({ error: "درخواست حذف معتبر نیست." });
+  try {
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+    const result = await pool.query("DELETE FROM public_messages WHERE id = $1 AND delete_token_hash = $2 RETURNING id", [id, tokenHash]);
+    if (!result.rowCount) return res.status(404).json({ error: "این پیام را نمی‌توانی حذف کنی." });
+    res.json({ ok: true });
+  } catch (error) {
+    console.error("message delete failed", error);
+    res.status(503).json({ error: "حذف پیام موقتاً ممکن نیست." });
+  }
+});
+
 async function start() {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
   await pool.query(`
@@ -76,9 +92,11 @@ async function start() {
       id BIGSERIAL PRIMARY KEY,
       sender VARCHAR(45) NOT NULL,
       message VARCHAR(500) NOT NULL,
+      delete_token_hash TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE public_messages ADD COLUMN IF NOT EXISTS delete_token_hash TEXT");
   const port = process.env.PORT || 10000;
   app.listen(port, "0.0.0.0", () => console.log(`Dad's Day API listening on ${port}`));
 }
