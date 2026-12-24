@@ -24,6 +24,12 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 .letter-card{max-width:760px;margin:auto;background:linear-gradient(135deg,#f0fbff,#e4f8f5);color:#244b66;text-align:right;border:1px solid #c8eaf2}.letter-card p{color:#52748b;font-size:1.02rem}.letter-mark{font-size:2.5rem;color:#36a9c9}.letter-card .sign{color:#258fbd}.medal-feature{text-align:center}.big-medal{margin:8px auto 18px;width:205px;height:205px;border-radius:50%;border:8px double #fff;background:radial-gradient(circle at 30% 25%,#e8fcff,#8ed8ec 48%,#3c9fcb);box-shadow:0 0 0 10px #d8f4fa,0 0 35px #67c5dd55;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;color:#1d6689}.big-medal strong{font:bold 1.1rem Georgia;color:#1e6689;direction:ltr}.big-medal small{font-size:.75rem;color:#235e7b}
 .wheel-layout{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:28px;align-items:center;background:linear-gradient(130deg,#f0faff,#e8f9f7)}.wheel-side{position:relative;display:grid;place-items:center;padding:12px}.wheel{width:min(300px,72vw);aspect-ratio:1;border-radius:50%;border:9px solid white;box-shadow:0 0 0 2px #8bcfe5,0 12px 30px #317eaa25;position:relative;background:conic-gradient(#80d9e6 0 45deg,#8fc5f1 45deg 90deg,#b9e9d9 90deg 135deg,#a7d7f5 135deg 180deg,#c8bdf2 180deg 225deg,#f2c9e7 225deg 270deg,#8dd8dc 270deg 315deg,#b9e6f8 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.75,.13,1);display:grid;place-items:center}.wheel:before{content:"🎭　🎨　🎵　😂　🧩　🎤　🎲　💛";position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:1.3rem;line-height:3.5;word-spacing:12px;color:#fff;text-shadow:0 2px 5px #397b9b}.wheel-center{z-index:1;width:84px;height:84px;border-radius:50%;background:#fff;color:#23799f;border:5px solid #b8e8f1;display:grid;place-items:center;font-weight:bold}.wheel-pointer{position:absolute;top:-3px;z-index:2;color:#2498c8;font-size:2.2rem}.wheel-info h3{font-size:1.55rem}.wheel-info p{color:#63809a}#challengeText{padding:18px;border-radius:22px;background:#fff;border:1px solid #cdeaf5;min-height:95px;font-size:1.05rem;color:#315c75}
 .random-quote{text-align:center;background:linear-gradient(110deg,#e3f7ff,#e7f8f4)}.random-quote p{font-size:1.3rem;color:#245878}.hero-banner{padding:40px 24px;text-align:center;background:radial-gradient(circle at 50% 0%,#fff,transparent 48%),linear-gradient(110deg,#d9f2ff,#dff8f3);border:1px solid #bfe6f2;border-radius:30px}.hero-banner h2{font-size:clamp(1.7rem,5vw,2.8rem);margin:8px;color:#1b6f9c}.hero-banner p{color:#557b92}.hero-banner span{color:#36a9c9;font-size:1.6rem}.celebration{text-align:center;background:radial-gradient(circle at 50% 0%,#fff,#e8f8ff 70%)}#fireworkStage{min-height:115px;display:grid;place-items:center;font-size:1.4rem;color:#278fba}.firework-burst{display:inline-block;font-size:2.3rem;animation:burst .9s ease-in-out infinite alternate;margin:0 8px}@keyframes burst{to{transform:scale(1.35) rotate(20deg);filter:drop-shadow(0 0 12px #65cbe7)}}.voice-quote{border-right:4px solid #64c6df;background:#effaff;border-radius:15px;padding:16px 20px;color:#315d77}
+.admin-modal{position:fixed;inset:0;z-index:1000;background:#15364db8;backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px}
+.admin-modal[hidden]{display:none}
+.admin-dialog{position:relative;width:min(390px,100%);padding:28px;border:1px solid #cfe8f7;border-radius:25px;background:#fff;box-shadow:0 25px 80px #102e4566}
+.admin-dialog input{width:100%;border:1px solid #c7e4f3;border-radius:14px;padding:11px 13px;font:inherit;outline:none}
+.admin-close{position:absolute;top:9px;left:13px;border:0;background:transparent;color:#63809a;font-size:25px;cursor:pointer}
+body.admin-open{overflow:hidden}
 @media(max-width:760px){header.wrap{height:68px;padding:0 15px}.hero{grid-template-columns:1fr;padding:45px 0 52px;gap:26px}.hero-art{min-height:280px}.cards{grid-template-columns:1fr}.notearea{grid-template-columns:1fr;padding:22px}.section-head{display:block}.feature-grid{grid-template-columns:1fr}.gallery-preloaded{grid-template-columns:repeat(2,1fr)}.wheel-layout{grid-template-columns:1fr}.preloaded-photo{align-items:flex-start}.dad-silhouette{width:82px;height:82px;font-size:2.5rem}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.navlink{font-size:.78rem;padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body{background:white;color:#111}header,main>section:not(#card),footer,.printrow{display:none!important}#card{display:block!important;padding:0}.card-preview{background:white;color:#111;box-shadow:none;border:2px solid #333;margin:20px auto}.card-preview p{color:#333}.tiny,.sign{color:#222}.card-preview:before{border-color:#aaa}}
@@ -42,15 +48,7 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 <article class="card"><div class="ico">★</div><h3>الگوی همیشگی</h3><p>بعضی درس‌ها را نه با حرف، که با رفتار و زندگی‌ات به ما یاد دادی.</p></article>
 </div></section>
 <section class="wrap" id="message"><div class="notearea"><div><div class="eyebrow">YOUR WORDS. YOUR STORY.</div><h2 class="section-title">حرفت رو به بابا بگو</h2><p>یک پیام از ته دل بنویس. پیام‌ها در دفتر عمومی ذخیره می‌شوند و برای همه بازدیدکنندگان قابل مشاهده‌اند.</p><div class="wall" id="wall" aria-live="polite"></div>
-<div style="margin-top:14px;padding:13px;border:1px dashed #b8ddeb;border-radius:17px;background:#f8fdff">
-  <small style="display:block;color:#63809a;margin-bottom:7px">مدیریت سایت · فقط مدیر</small>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت" style="min-width:0;flex:1;border:1px solid #c7e4f3;border-radius:14px;padding:9px 12px">
-    <button class="btn ghost" id="enableAdmin" type="button">فعال‌سازی مدیریت</button>
-    <button class="btn ghost" id="disableAdmin" type="button" hidden>خروج از مدیریت</button>
-  </div>
-  <div class="status" id="adminStatus" role="status"></div>
-</div></div>
+</div>
 <form class="form" id="msgForm"><input id="from" maxlength="45" placeholder="از طرفِ (نام شما)" required><textarea id="words" maxlength="500" placeholder="بابای عزیزم، می‌خواهم به تو بگویم..." required></textarea><button class="btn" type="submit">ثبت پیام ✦</button><div class="status" id="status" role="status"></div></form></div></section>
 <section class="wrap" id="card"><div style="text-align:center"><div class="eyebrow">MADE WITH RESPECT & LOVE</div><h2 class="section-title">یک یادگاری برای قهرمان زندگی</h2></div><div class="card-preview"><div class="tiny">HAPPY FATHER'S DAY</div><h3>بابای عزیزم، روزت مبارک</h3><p>ممنونم برای تمام وقت‌هایی که کنارم بودی، برای قدرت، مهربانی و حمایتت. به داشتن تو افتخار می‌کنم. دوستت دارم.</p><div class="sign">With respect, always.</div></div><div class="printrow"><button class="btn" type="button" onclick="window.print()">چاپ کارت تبریک ⤓</button></div></section>
 </main>
@@ -66,7 +64,20 @@ section{padding:42px 0}.section-head{display:flex;align-items:end;justify-conten
 <section class="wrap" id="games"><div class="section-head"><div><h2 class="section-title">بازی‌های دورهمی 🎲</h2><p class="sub">یک بازی سریع انتخاب کنید و بخندید.</p></div></div><div class="feature-grid"><div class="feature-panel"><div class="ico">🎭</div><h3>پانتومیم فوری</h3><p id="mimePrompt">برای دریافت موضوع آماده کلیک کن.</p><button class="btn" id="newMime" type="button">موضوع جدید</button></div><div class="feature-panel"><div class="ico">🤔</div><h3>چی تو ذهنمه؟</h3><p id="guessPrompt">یک نفر چیزی را در ذهنش انتخاب کند؛ بقیه با سؤال بله/خیر حدس بزنند.</p><button class="btn ghost" id="guessTip" type="button">راهنمایی تصادفی</button></div><div class="feature-panel"><div class="ico">😂</div><h3>نخند، اگه می‌تونی!</h3><p>هر نفر ۲۰ ثانیه فرصت دارد بقیه را بخنداند؛ بدون اذیت.</p><button class="btn ghost" id="laughStart" type="button">شروع شمارش ۲۰ ثانیه‌ای</button><p class="status" id="laughTimer"></p></div></div></section>
 <section class="wrap" id="random-love"><div class="section-head"><div><h2 class="section-title">یک جمله قشنگ برای خانواده 💬</h2><p class="sub">هر بار یک پیام تازه.</p></div></div><div class="feature-panel random-quote"><p id="familyQuote">خانواده یعنی جایی که همیشه برای هم جا داریم. 💛</p><button class="btn" id="newQuote" type="button">یک جمله دیگه ✨</button></div></section>
 <section class="wrap" id="hero-zone"><div class="section-head"><div><h2 class="section-title">قهرمان زندگی من 🌌</h2><p class="sub">بعضی قهرمان‌ها شنل ندارند؛ فقط بابا صدایشان می‌کنیم.</p></div></div><div class="hero-banner"><span>✦</span><h2>قهرمان واقعی همیشه پدره.</h2><p>قدرت، مهربانی و حضورت، چراغ راه خانواده است.</p><span>✧　💙　✧</span></div></section>
-<section class="wrap" id="fireworks"><div class="section-head"><div><h2 class="section-title">جشن نور و شادی 🎆</h2><p class="sub">با زدن دکمه، آسمان سایت رو روشن کن.</p></div></div><div class="feature-panel celebration"><div id="fireworkStage">✨ آماده‌ایم جشن بگیریم؟ ✨</div><button class="btn" id="launchFireworks" type="button">شروع آتش‌بازی 🎆</button></div></section><footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی</div></footer>
+<section class="wrap" id="fireworks"><div class="section-head"><div><h2 class="section-title">جشن نور و شادی 🎆</h2><p class="sub">با زدن دکمه، آسمان سایت رو روشن کن.</p></div></div><div class="feature-panel celebration"><div id="fireworkStage">✨ آماده‌ایم جشن بگیریم؟ ✨</div><button class="btn" id="launchFireworks" type="button">شروع آتش‌بازی 🎆</button></div></section><footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی <button id="adminTrigger" type="button" aria-label="ورود مدیر" title="ورود مدیر" style="margin-right:9px;border:0;background:transparent;color:#9bb2c1;opacity:.38;font-size:13px;cursor:pointer;padding:4px">⚙</button></div></footer>
+<div id="adminModal" class="admin-modal" hidden>
+  <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <button id="closeAdminModal" class="admin-close" type="button" aria-label="بستن">×</button>
+    <div class="ico" style="margin:0 auto 12px">🔐</div>
+    <h3 id="adminTitle" style="text-align:center;margin:0 0 12px">ورود مدیر سایت</h3>
+    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت">
+    <div class="control" style="justify-content:center">
+      <button class="btn" id="enableAdmin" type="button">ورود</button>
+      <button class="btn ghost" id="disableAdmin" type="button" hidden>خروج از مدیریت</button>
+    </div>
+    <div class="status" id="adminStatus" role="status" style="text-align:center;margin-top:8px"></div>
+  </div>
+</div>
 <script>
 const API='https://dadsday-shared-api.onrender.com';
 const wall=document.getElementById('wall');
@@ -116,6 +127,12 @@ document.getElementById('msgForm').addEventListener('submit',async e=>{
   finally{submit.disabled=false;}
 });
 draw();
+const adminModal=document.getElementById("adminModal");
+document.getElementById("adminTrigger").addEventListener("click",()=>{adminModal.hidden=false;document.body.classList.add("admin-open");if(adminToken){document.getElementById("adminStatus").textContent="مدیریت فعال است.";document.getElementById("disableAdmin").hidden=false;document.getElementById("enableAdmin").hidden=true;}else setTimeout(()=>document.getElementById("adminPassword").focus(),50);});
+function closeAdminModal(){adminModal.hidden=true;document.body.classList.remove("admin-open");}
+document.getElementById("closeAdminModal").addEventListener("click",closeAdminModal);
+adminModal.addEventListener("click",e=>{if(e.target===adminModal)closeAdminModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!adminModal.hidden)closeAdminModal();});
 document.getElementById("enableAdmin").addEventListener("click",async()=>{
   const field=document.getElementById("adminPassword");
   const status=document.getElementById("adminStatus");
@@ -129,14 +146,14 @@ document.getElementById("enableAdmin").addEventListener("click",async()=>{
     adminToken=candidate;field.value="";field.disabled=true;button.hidden=true;
     document.getElementById("disableAdmin").hidden=false;
     status.textContent="مدیریت فعال شد؛ حالا دکمه حذف برای همه پیام‌ها نمایش داده می‌شود.";
-    await draw();
+    await draw();closeAdminModal();
   }catch(error){status.textContent=error.message||"ارتباط با سرور برقرار نشد.";}
   finally{button.disabled=false;}
 });
 document.getElementById("disableAdmin").addEventListener("click",()=>{
   adminToken="";document.getElementById("adminPassword").disabled=false;
   document.getElementById("enableAdmin").hidden=false;document.getElementById("disableAdmin").hidden=true;
-  document.getElementById("adminStatus").textContent="از حالت مدیریت خارج شدی.";draw();
+  document.getElementById("adminStatus").textContent="از حالت مدیریت خارج شدی.";document.getElementById("adminPassword").value="";draw();
 });
 (function(){const $=id=>document.getElementById(id);
 $('openGift').addEventListener('click',()=>{$('surpriseMessage').classList.toggle('open');$('openGift').textContent=$('surpriseMessage').classList.contains('open')?'بستن پیام':'باز کردن سورپرایز ✨'});
