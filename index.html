@@ -444,14 +444,18 @@ $('stopSpeak').addEventListener('click',()=>{if('speechSynthesis'in window)speec
 
 /* Slightly larger photos in the opening memory frame section */
 #photoDefaultPlaceholders .dad-silhouette{
-  width:125px;
-  height:125px;
-  min-width:125px;
+  width:150px;
+  height:150px;
+  min-width:150px;
+}
+#photoDefaultPlaceholders .dad-silhouette img{
+  object-fit:contain;
+  image-rendering:auto;
 }
 @media(max-width:600px){
   #photoDefaultPlaceholders .dad-silhouette{
-    width:82px;
-    height:82px;
-    min-width:82px;
+    width:100px;
+    height:100px;
+    min-width:100px;
   }
 }
