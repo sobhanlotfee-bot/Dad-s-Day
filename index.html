@@ -424,3 +424,19 @@ $('stopSpeak').addEventListener('click',()=>{if('speechSynthesis'in window)speec
 })();
 </script>
 </body></html>
+
+/* Slightly larger photos in the "Hero of my life" section */
+#hero-zone #heroUploads{
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));
+  gap:16px;
+}
+#hero-zone #heroUploads .memory img{
+  height:280px!important;
+  max-height:280px!important;
+}
+@media(max-width:600px){
+  #hero-zone #heroUploads .memory img{
+    height:190px!important;
+    max-height:190px!important;
+  }
+}
