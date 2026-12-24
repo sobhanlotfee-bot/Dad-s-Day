@@ -182,6 +182,35 @@ body.admin-open{overflow:hidden}
  border-radius:50%;background:#ffffff18;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 #photoLightboxHint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#ffffffa8;font-size:12px;pointer-events:none}
 
+
+
+/* Organic curved photo edges — avoid boxy, straight-corner frames */
+#photoUploads .memory img,
+#hero-zone #heroUploads .memory img,
+#memoriesUploads .memory img,
+#photoDefaultPlaceholders .dad-silhouette img{
+  border-radius:42% 58% 53% 47% / 44% 39% 61% 56% !important;
+  overflow:hidden;
+}
+#photoUploads .memory:nth-child(3n+2) img,
+#hero-zone #heroUploads .memory:nth-child(3n+2) img,
+#memoriesUploads .memory:nth-child(3n+2) img{
+  border-radius:57% 43% 46% 54% / 39% 54% 46% 61% !important;
+}
+#photoUploads .memory:nth-child(3n) img,
+#hero-zone #heroUploads .memory:nth-child(3n) img,
+#memoriesUploads .memory:nth-child(3n) img{
+  border-radius:48% 52% 62% 38% / 55% 43% 57% 45% !important;
+}
+#photoUploads .memory,
+#hero-zone #heroUploads .memory,
+#memoriesUploads .memory{
+  overflow:visible !important;
+}
+#photoDefaultPlaceholders .dad-silhouette{
+  border-radius:42% 58% 53% 47% / 44% 39% 61% 56% !important;
+}
+
 </style>
 </head>
 <body>
