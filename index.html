@@ -332,6 +332,25 @@ async function deleteSiteImage(id,button){
 $('uploadPhoto').addEventListener('click',()=>uploadSiteImage('photo'));
 $('uploadHero').addEventListener('click',()=>uploadSiteImage('hero'));
 $('uploadGallery').addEventListener('click',()=>uploadSiteImage('gallery'));
+
+// Full-screen photo viewer; delegated clicks also cover images loaded later.
+const lightbox=document.createElement('div');
+lightbox.id='photoLightbox';lightbox.hidden=true;
+lightbox.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;';
+const lightboxImage=document.createElement('img');
+lightboxImage.alt='نمایش بزرگ عکس';
+lightboxImage.style.cssText='display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0;box-shadow:none;cursor:default;';
+const lightboxClose=document.createElement('button');
+lightboxClose.type='button';lightboxClose.textContent='×';lightboxClose.setAttribute('aria-label','بستن عکس');
+lightboxClose.style.cssText='position:absolute;top:14px;right:20px;border:0;background:rgba(255,255,255,.16);color:white;font-size:38px;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer;';
+lightbox.append(lightboxImage,lightboxClose);document.body.appendChild(lightbox);
+function closePhotoLightbox(){lightbox.hidden=true;lightbox.style.display='none';lightboxImage.removeAttribute('src');document.body.style.overflow='';}
+document.addEventListener('click',event=>{
+ const image=event.target.closest('#photoUploads img, #hero-zone #heroUploads img, #memoriesUploads img, #photoDefaultPlaceholders .dad-silhouette img');
+ if(image){lightboxImage.src=image.currentSrc||image.src;lightbox.hidden=false;lightbox.style.display='flex';document.body.style.overflow='hidden';}
+});
+lightbox.addEventListener('click',event=>{if(event.target===lightbox||event.target===lightboxClose)closePhotoLightbox();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!lightbox.hidden)closePhotoLightbox();});
 loadSiteImages();
 })();
 
