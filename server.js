@@ -83,7 +83,7 @@ app.post("/admin/site-images", async (req, res) => {
   }
   const section = req.body.section;
   const dataUrl = req.body.dataUrl;
-  if (!["photo", "hero"].includes(section) || typeof dataUrl !== "string") {
+  if (!["photo", "hero", "gallery"].includes(section) || typeof dataUrl !== "string") {
     return res.status(400).json({ error: "اطلاعات عکس معتبر نیست." });
   }
   const match = dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
@@ -192,11 +192,13 @@ async function start() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS site_images (
       id BIGSERIAL PRIMARY KEY,
-      section VARCHAR(20) NOT NULL CHECK (section IN ('photo', 'hero')),
+      section VARCHAR(20) NOT NULL,
       data_url TEXT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE site_images DROP CONSTRAINT IF EXISTS site_images_section_check");
+  await pool.query("ALTER TABLE site_images ADD CONSTRAINT site_images_section_check CHECK (section IN ('photo', 'hero', 'gallery'))");
   const port = process.env.PORT || 10000;
   app.listen(port, "0.0.0.0", () => console.log(`Dad's Day API listening on ${port}`));
 }
