@@ -12,7 +12,7 @@ app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Delete-Token");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Delete-Token, X-Admin-Token");
   }
   if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
@@ -39,6 +39,21 @@ function rateLimit(req, res, next) {
 }
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
+
+function validAdminToken(token) {
+  const expected = process.env.ADMIN_DELETE_TOKEN || "";
+  if (!expected || typeof token !== "string" || !token) return false;
+  const supplied = Buffer.from(token);
+  const configured = Buffer.from(expected);
+  return supplied.length === configured.length && crypto.timingSafeEqual(supplied, configured);
+}
+
+app.post("/admin/verify", (req, res) => {
+  if (!validAdminToken(req.get("X-Admin-Token") || "")) {
+    return res.status(401).json({ error: "رمز مدیریت درست نیست." });
+  }
+  res.json({ ok: true });
+});
 
 app.get("/messages", async (_req, res) => {
   try {
@@ -75,11 +90,21 @@ app.post("/messages", rateLimit, async (req, res) => {
 app.delete("/messages/:id", rateLimit, async (req, res) => {
   const id = req.params.id;
   const token = req.get("X-Delete-Token") || "";
-  if (!/^\d+$/.test(id) || !token || token.length > 200) return res.status(400).json({ error: "درخواست حذف معتبر نیست." });
+  const adminToken = req.get("X-Admin-Token") || "";
+  if (!/^\d+$/.test(id) || token.length > 200 || adminToken.length > 500) {
+    return res.status(400).json({ error: "درخواست حذف معتبر نیست." });
+  }
   try {
-    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
-    const result = await pool.query("DELETE FROM public_messages WHERE id = $1 AND delete_token_hash = $2 RETURNING id", [id, tokenHash]);
-    if (!result.rowCount) return res.status(404).json({ error: "این پیام را نمی‌توانی حذف کنی." });
+    let result;
+    if (validAdminToken(adminToken)) {
+      result = await pool.query("DELETE FROM public_messages WHERE id = $1 RETURNING id", [id]);
+    } else if (token) {
+      const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+      result = await pool.query("DELETE FROM public_messages WHERE id = $1 AND delete_token_hash = $2 RETURNING id", [id, tokenHash]);
+    } else {
+      return res.status(403).json({ error: "اجازه حذف این پیام را نداری." });
+    }
+    if (!result.rowCount) return res.status(404).json({ error: "پیام پیدا نشد یا اجازه حذف آن را نداری." });
     res.json({ ok: true });
   } catch (error) {
     console.error("message delete failed", error);
