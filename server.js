@@ -3,7 +3,7 @@ const { Pool } = require("pg");
 const crypto = require("crypto");
 
 const app = express();
-app.use(express.json({ limit: "4mb" }));
+app.use(express.json({ limit: "8mb" }));
 
 const allowedOrigin = process.env.ALLOWED_ORIGIN || "https://dadsday.onrender.com";
 app.use((req, res, next) => {
@@ -89,8 +89,8 @@ app.post("/admin/site-images", async (req, res) => {
   const match = dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
   if (!match) return res.status(400).json({ error: "فقط عکس JPG، PNG یا WebP قابل قبول است." });
   const imageBytes = Buffer.from(match[2], "base64");
-  if (!imageBytes.length || imageBytes.length > 2 * 1024 * 1024) {
-    return res.status(413).json({ error: "حجم هر عکس باید کمتر از ۲ مگابایت باشد." });
+  if (!imageBytes.length || imageBytes.length > 5 * 1024 * 1024) {
+    return res.status(413).json({ error: "حجم هر عکس باید حداکثر ۵ مگابایت باشد." });
   }
   try {
     const result = await pool.query(
