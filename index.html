@@ -89,6 +89,62 @@ body.admin-open{overflow:hidden}
   #hero-zone #heroUploads .memory img{height:auto;max-height:420px;object-fit:contain}
 }
 
+
+/* Compact, consistent photo gallery cards */
+#hero-zone #heroUploads{
+  max-width:760px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+  gap:12px;
+  margin:18px auto 0;
+  padding:4px;
+}
+#hero-zone #heroUploads .memory{
+  padding:6px;
+  border-radius:18px;
+  box-shadow:0 7px 18px #276f9418,0 0 0 1px #a9dce944;
+}
+#hero-zone #heroUploads .memory:before{inset:4px;border-radius:14px}
+#hero-zone #heroUploads .memory:hover{transform:translateY(-2px)}
+#hero-zone #heroUploads .memory img{
+  display:block;
+  width:100%;
+  height:190px;
+  max-height:190px;
+  object-fit:contain;
+  object-position:center;
+  background:#f4fbff;
+  border-radius:13px;
+}
+#photoDefaultPlaceholders .preloaded-photo{
+  gap:14px;
+  padding:14px;
+  margin:9px 0;
+  border-radius:18px;
+}
+#photoDefaultPlaceholders .dad-silhouette{
+  width:82px;height:82px;min-width:82px;
+  border-radius:20px;
+  font-size:2.4rem;
+  overflow:hidden;
+}
+#photoDefaultPlaceholders .dad-silhouette img{
+  width:100%;height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:#f4fbff;
+  border-radius:16px;
+}
+#photoDefaultPlaceholders .preloaded-photo b{font-size:1rem}
+#photoDefaultPlaceholders .preloaded-photo p{font-size:.86rem}
+@media(max-width:600px){
+  #hero-zone #heroUploads{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  #hero-zone #heroUploads .memory img{height:145px;max-height:145px}
+  #photoDefaultPlaceholders .dad-silhouette{width:68px;height:68px;min-width:68px}
+}
+
 </style>
 </head>
 <body>
