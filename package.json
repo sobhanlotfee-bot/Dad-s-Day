@@ -1,0 +1,13 @@
+{
+  "name": "dads-day",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared message API for Dad's Day",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
