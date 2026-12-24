@@ -330,7 +330,7 @@ async function uploadSiteImage(section){
  const input=$(section==='photo'?'photoUpload':section==='hero'?'heroUpload':'galleryUpload');const file=input.files&&input.files[0];
  if(!file){adminStatus.textContent='اول یک عکس انتخاب کن.';return;}
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){adminStatus.textContent='فقط عکس JPG، PNG یا WebP قابل قبول است.';return;}
- if(file.size>2*1024*1024){adminStatus.textContent='حجم عکس باید کمتر از ۲ مگابایت باشد.';return;}
+ if(file.size>5*1024*1024){adminStatus.textContent='حجم عکس باید حداکثر ۵ مگابایت باشد.';return;}
  const button=$(section==='photo'?'uploadPhoto':section==='hero'?'uploadHero':'uploadGallery');button.disabled=true;adminStatus.textContent='در حال ذخیره عکس...';
  try{
   const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('خواندن عکس ممکن نشد.'));reader.readAsDataURL(file);});
