@@ -145,6 +145,12 @@ body.admin-open{overflow:hidden}
   #photoDefaultPlaceholders .dad-silhouette{width:68px;height:68px;min-width:68px}
 }
 
+
+#memoriesUploads{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:18px}
+#memoriesUploads .memory{padding:5px;border-radius:16px}
+#memoriesUploads .memory img{height:150px;max-height:150px;object-fit:contain;background:#f4fbff}
+@media(max-width:600px){#memoriesUploads{grid-template-columns:repeat(2,minmax(0,1fr))}#memoriesUploads .memory img{height:125px;max-height:125px}}
+
 </style>
 </head>
 <body>
@@ -166,7 +172,7 @@ body.admin-open{overflow:hidden}
 <section class="wrap" id="photo"><div class="section-head"><div><h2 class="section-title">قاب خاطرات قهرمان من 📸</h2><p class="sub">قاب‌های آماده و تصویرهای گرافیکی از قبل در سایت قرار دارند.</p></div></div><div class="feature-panel"><div id="photoDefaultPlaceholders"><div class="preloaded-photo"><div class="dad-silhouette">👨‍👧</div><div><b>قهرمانِ خانه</b><p>بهترین خاطره‌ها، کنار هم ساخته می‌شوند.</p></div></div><div class="preloaded-photo alt"><div class="dad-silhouette">👨‍👦</div><div><b>همیشه پشتمی</b><p>برای تمام لحظه‌هایی که کنارمان بودی.</p></div></div></div><div id="photoUploads" class="gallery" aria-live="polite" hidden></div></div></section>
 <section class="wrap" id="award"><div class="section-head"><div><h2 class="section-title">مدال بهترین پدر دنیا 🏅</h2><p class="sub">اسم پدرت رو وارد کن و مدال اختصاصی بساز.</p></div></div><div class="feature-panel" style="text-align:center"><div class="medal"><span>🏆</span><strong id="medalName">بهترین بابا</strong><small>NO. 1 DAD</small></div><div class="control" style="justify-content:center"><input id="dadName" type="text" maxlength="24" placeholder="اسم پدر"><button class="btn" type="button" id="makeMedal">ساخت مدال ✦</button><button class="btn" type="button" id="downloadMedal">دانلود مدال به‌صورت عکس ⬇</button></div><p class="hint" id="medalStatus" aria-live="polite">اسم واردشده روی همین دستگاه ذخیره می‌شود.</p></div></section>
 <section class="wrap" id="voice"><div class="section-head"><div><h2 class="section-title">یک پیام صوتی برای بابا 🎙️</h2><p class="sub">پیام آماده را با صدای دستگاه پخش کن؛ نیازی به ضبط یا آپلود نیست.</p></div></div><div class="feature-panel"><blockquote class="voice-quote">«بابای عزیزم، ممنونم که همیشه پناه و تکیه‌گاه منی. حضورت بزرگ‌ترین دلگرمی زندگی منه. دوستت دارم.»</blockquote><div class="control"><button class="btn" type="button" id="speakDad">▶ پخش پیام</button><button class="btn ghost" type="button" id="stopSpeak">■ توقف</button></div><p class="hint">پخش با صدای گفتارِ دستگاه انجام می‌شود.</p></div></section>
-<section class="wrap" id="memories"><div class="section-head"><div><h2 class="section-title">گالری خاطرات آماده 🖼️</h2><p class="sub">تصویرهای گرافیکی از قبل داخل سایت قرار دارند.</p></div></div><div class="feature-panel gallery-preloaded"><div class="memory-art art-one"><span>🏡</span><b>خانه یعنی کنار هم</b></div><div class="memory-art art-two"><span>🌅</span><b>لحظه‌های فراموش‌نشدنی</b></div><div class="memory-art art-three"><span>🧡</span><b>قهرمان همیشگی</b></div><div class="memory-art art-four"><span>🚲</span><b>ماجراجویی‌های دونفره</b></div></div></section>
+<section class="wrap" id="memories"><div class="section-head"><div><h2 class="section-title">گالری خاطرات آماده 🖼️</h2><p class="sub">تصویرهای گرافیکی از قبل داخل سایت قرار دارند.</p></div></div><div class="feature-panel"><div class="gallery-preloaded"><div class="memory-art art-one"><span>🏡</span><b>خانه یعنی کنار هم</b></div><div class="memory-art art-two"><span>🌅</span><b>لحظه‌های فراموش‌نشدنی</b></div><div class="memory-art art-three"><span>🧡</span><b>قهرمان همیشگی</b></div><div class="memory-art art-four"><span>🚲</span><b>ماجراجویی‌های دونفره</b></div></div><div id="memoriesUploads" class="gallery" aria-live="polite" hidden></div></div></section>
 
 <section class="wrap" id="letter"><div class="section-head"><div><h2 class="section-title">نامه‌ای از ته دل 💌</h2><p class="sub">چند کلمه ساده برای کسی که همیشه کنارمان بوده.</p></div></div><div class="feature-panel letter-card"><div class="letter-mark">✉</div><h3>بابای مهربونم،</h3><p>شاید نتونم با کلمه‌ها تمام زحمت‌ها و محبت‌هات رو جبران کنم؛ اما می‌خوام بدونی که بودنت برای من ارزشمنده. ازت برای همه حمایت‌ها، لبخندها و درس‌هایی که دادی ممنونم. دوستت دارم و به داشتن تو افتخار می‌کنم.</p><div class="sign">با عشق، خانواده‌ات 💙</div></div></section>
 <section class="wrap" id="medal"><div class="section-head"><div><h2 class="section-title">نشان افتخار بهترین پدر 🏅</h2><p class="sub">این نشان از قبل برای قهرمان خانواده آماده شده.</p></div></div><div class="feature-panel medal-feature"><div class="big-medal">🏆<strong>BEST DAD</strong><small>قهرمان همیشگی خانواده</small></div><p>این مدال تقدیم به پدری که با مهربانی و تلاشش، خانه را امن‌تر و زیباتر می‌کند.</p></div></section>
@@ -175,7 +181,7 @@ body.admin-open{overflow:hidden}
 <section class="wrap" id="random-love"><div class="section-head"><div><h2 class="section-title">یک جمله قشنگ برای خانواده 💬</h2><p class="sub">هر بار یک پیام تازه.</p></div></div><div class="feature-panel random-quote"><p id="familyQuote">خانواده یعنی جایی که همیشه برای هم جا داریم. 💛</p><button class="btn" id="newQuote" type="button">یک جمله دیگه ✨</button></div></section>
 <section class="wrap" id="hero-zone"><div class="section-head"><div><h2 class="section-title">قهرمان زندگی من 🌌</h2><p class="sub">بعضی قهرمان‌ها شنل ندارند؛ فقط بابا صدایشان می‌کنیم.</p></div></div><div class="hero-banner"><div id="heroBannerDefault"><span>✦</span><h2>قهرمان واقعی همیشه پدره.</h2><p>قدرت، مهربانی و حضورت، چراغ راه خانواده است.</p><span>✧　💙　✧</span></div><div id="heroUploads" class="gallery" aria-live="polite" hidden></div></div></section>
 <footer><div class="wrap">Dad's Day · برای قهرمان‌های واقعی <button id="adminTrigger" type="button" aria-label="ورود مدیر" title="پنل مدیریت" style="margin-right:9px;border:0;background:transparent;color:#9bb2c1;opacity:.5;font-size:15px;cursor:pointer;padding:4px">⚙</button></div></footer>
-<div id="adminModal" class="admin-modal" hidden><div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><button id="closeAdminModal" class="admin-close" type="button" aria-label="بستن">×</button><h3 id="adminTitle" style="margin:0 0 12px">پنل مدیریت سایت</h3><div id="adminLogin"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت"><button class="btn" id="enableAdmin" type="button" style="width:100%;margin-top:10px">ورود</button></div><div id="adminControls" hidden><p class="hint">عکس‌ها بعد از ذخیره برای همه بازدیدکنندگان نمایش داده می‌شوند.</p><div class="feature-panel" style="padding:14px;margin:12px 0"><b>قاب خاطرات</b><input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadPhoto" type="button">افزودن عکس به قاب خاطرات</button><div id="adminPhotoList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>قهرمان زندگی من</b><input id="heroUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadHero" type="button">افزودن عکس به قهرمان زندگی من</button><div id="adminHeroList"></div></div><button class="btn ghost" id="disableAdmin" type="button">خروج از مدیریت</button></div><div class="status" id="adminStatus" role="status" style="margin-top:10px"></div></div></div>
+<div id="adminModal" class="admin-modal" hidden><div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><button id="closeAdminModal" class="admin-close" type="button" aria-label="بستن">×</button><h3 id="adminTitle" style="margin:0 0 12px">پنل مدیریت سایت</h3><div id="adminLogin"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت"><button class="btn" id="enableAdmin" type="button" style="width:100%;margin-top:10px">ورود</button></div><div id="adminControls" hidden><p class="hint">عکس‌ها بعد از ذخیره برای همه بازدیدکنندگان نمایش داده می‌شوند.</p><div class="feature-panel" style="padding:14px;margin:12px 0"><b>قاب خاطرات</b><input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadPhoto" type="button">افزودن عکس به قاب خاطرات</button><div id="adminPhotoList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>قهرمان زندگی من</b><input id="heroUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadHero" type="button">افزودن عکس به قهرمان زندگی من</button><div id="adminHeroList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>گالری خاطرات</b><input id="galleryUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadGallery" type="button">افزودن عکس به گالری خاطرات</button><div id="adminGalleryList"></div></div><button class="btn ghost" id="disableAdmin" type="button">خروج از مدیریت</button></div><div class="status" id="adminStatus" role="status" style="margin-top:10px"></div></div></div>
 <script>
 
 (()=>{const $=id=>document.getElementById(id);
@@ -200,11 +206,12 @@ $('enableAdmin').addEventListener('click',async()=>{
 });
 $('disableAdmin').addEventListener('click',()=>{adminToken='';$('adminLogin').hidden=false;$('adminControls').hidden=true;$('adminPassword').value='';adminStatus.textContent='از مدیریت خارج شدی.';});
 function renderSiteImages(){
- const photo=$('photoUploads'),hero=$('heroUploads');
- photo.innerHTML='';hero.innerHTML='';
+ const photo=$('photoUploads'),hero=$('heroUploads'),gallery=$('memoriesUploads');
+ photo.innerHTML='';hero.innerHTML='';gallery.innerHTML='';
  photo.hidden=true;
  const photoItems=siteImages.filter(item=>item.section==='photo');
  const heroItems=siteImages.filter(item=>item.section==='hero');
+ const galleryItems=siteImages.filter(item=>item.section==='gallery');
  const placeholders=$('photoDefaultPlaceholders');
  const slots=placeholders.querySelectorAll('.dad-silhouette');
  const originalIcons=['👨‍👧','👨‍👦'];
@@ -226,10 +233,16 @@ function renderSiteImages(){
   card.appendChild(img);hero.appendChild(card);
  });
  hero.hidden=heroItems.length===0;
+ galleryItems.forEach(item=>{
+  const card=document.createElement('div');card.className='memory';
+  const img=document.createElement('img');img.src=item.data_url;img.alt='عکس گالری خاطرات';img.loading='lazy';
+  card.appendChild(img);gallery.appendChild(card);
+ });
+ gallery.hidden=galleryItems.length===0;
 }
 function renderAdminImageLists(){
- for(const section of ['photo','hero']){
-  const target=$(section==='photo'?'adminPhotoList':'adminHeroList');target.innerHTML='';
+ for(const section of ['photo','hero','gallery']){
+  const target=$(section==='photo'?'adminPhotoList':section==='hero'?'adminHeroList':'adminGalleryList');target.innerHTML='';
   siteImages.filter(x=>x.section===section).forEach(item=>{const row=document.createElement('div');row.className='control';row.style.justifyContent='space-between';const label=document.createElement('small');label.textContent='عکس شماره '+item.id;const remove=document.createElement('button');remove.type='button';remove.className='delete-msg';remove.textContent='حذف عکس';remove.addEventListener('click',()=>deleteSiteImage(item.id,remove));row.append(label,remove);target.appendChild(row);});
  }
 }
@@ -239,11 +252,11 @@ async function loadSiteImages(){
 }
 async function uploadSiteImage(section){
  if(!adminToken){adminStatus.textContent='ابتدا وارد مدیریت شو.';return;}
- const input=$(section==='photo'?'photoUpload':'heroUpload');const file=input.files&&input.files[0];
+ const input=$(section==='photo'?'photoUpload':section==='hero'?'heroUpload':'galleryUpload');const file=input.files&&input.files[0];
  if(!file){adminStatus.textContent='اول یک عکس انتخاب کن.';return;}
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){adminStatus.textContent='فقط عکس JPG، PNG یا WebP قابل قبول است.';return;}
  if(file.size>2*1024*1024){adminStatus.textContent='حجم عکس باید کمتر از ۲ مگابایت باشد.';return;}
- const button=$(section==='photo'?'uploadPhoto':'uploadHero');button.disabled=true;adminStatus.textContent='در حال ذخیره عکس...';
+ const button=$(section==='photo'?'uploadPhoto':section==='hero'?'uploadHero':'uploadGallery');button.disabled=true;adminStatus.textContent='در حال ذخیره عکس...';
  try{
   const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('خواندن عکس ممکن نشد.'));reader.readAsDataURL(file);});
   const response=await fetch(API+'/admin/site-images',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':adminToken},body:JSON.stringify({section,dataUrl})});
@@ -258,6 +271,7 @@ async function deleteSiteImage(id,button){
 }
 $('uploadPhoto').addEventListener('click',()=>uploadSiteImage('photo'));
 $('uploadHero').addEventListener('click',()=>uploadSiteImage('hero'));
+$('uploadGallery').addEventListener('click',()=>uploadSiteImage('gallery'));
 loadSiteImages();
 })();
 
