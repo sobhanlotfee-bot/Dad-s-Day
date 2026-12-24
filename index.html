@@ -440,3 +440,18 @@ $('stopSpeak').addEventListener('click',()=>{if('speechSynthesis'in window)speec
     max-height:190px!important;
   }
 }
+
+
+/* Slightly larger photos in the opening memory frame section */
+#photoDefaultPlaceholders .dad-silhouette{
+  width:125px;
+  height:125px;
+  min-width:125px;
+}
+@media(max-width:600px){
+  #photoDefaultPlaceholders .dad-silhouette{
+    width:82px;
+    height:82px;
+    min-width:82px;
+  }
+}
