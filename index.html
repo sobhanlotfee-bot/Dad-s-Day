@@ -78,6 +78,17 @@ body.admin-open{overflow:hidden}
   #hero-zone #heroUploads .memory img{height:250px}
 }
 
+
+/* Show the complete uploaded photo without cropping */
+#hero-zone #heroUploads .memory img{
+  width:100%;height:auto;max-height:520px;aspect-ratio:auto;
+  object-fit:contain;object-position:center;background:#f4fbff;
+  border-radius:19px;
+}
+@media(max-width:600px){
+  #hero-zone #heroUploads .memory img{height:auto;max-height:420px;object-fit:contain}
+}
+
 </style>
 </head>
 <body>
