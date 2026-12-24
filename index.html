@@ -305,7 +305,7 @@ function renderSiteImages(){
   card.appendChild(img);hero.appendChild(card);
  });
  hero.hidden=heroItems.length===0;
- if(galleryItems.length&&memoriesCard){
+ if(galleryItems.length>1&&memoriesCard){
   const icon=memoriesCard.querySelector('span');
   if(icon){
    const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[0].data_url;img.alt='لحظه‌های فراموش‌نشدنی';img.loading='lazy';
@@ -319,14 +319,14 @@ function renderSiteImages(){
    icon.replaceWith(img);
   }
  }
- if(galleryItems.length>1&&adventureCard){
+ if(galleryItems.length>2&&adventureCard){
   const icon=adventureCard.querySelector('span');
   if(icon){
    const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[1].data_url;img.alt='ماجراجویی‌های دونفره';img.loading='lazy';
    icon.replaceWith(img);
   }
  }
- galleryItems.slice(2).forEach(item=>{
+ galleryItems.slice(2,-1).forEach(item=>{
   const card=document.createElement('div');card.className='memory';
   const img=document.createElement('img');img.src=item.data_url;img.alt='عکس گالری خاطرات';img.loading='lazy';
   card.appendChild(img);gallery.appendChild(card);
@@ -379,7 +379,7 @@ lightboxClose.style.cssText='position:absolute;top:14px;right:20px;border:0;back
 lightbox.append(lightboxImage,lightboxClose);document.body.appendChild(lightbox);
 function closePhotoLightbox(){lightbox.hidden=true;lightbox.style.display='none';lightboxImage.removeAttribute('src');document.body.style.overflow='';}
 document.addEventListener('click',event=>{
- const image=event.target.closest('#photoUploads img, #hero-zone #heroUploads img, #memoriesUploads img, #memories .art-two .memory-art-photo, #memories .art-four .memory-art-photo, #photoDefaultPlaceholders .dad-silhouette img');
+ const image=event.target.closest('#photoUploads img, #hero-zone #heroUploads img, #memoriesUploads img, #memories .art-two .memory-art-photo, #memories .art-three .memory-art-photo, #memories .art-four .memory-art-photo, #photoDefaultPlaceholders .dad-silhouette img');
  if(image){lightboxImage.src=image.currentSrc||image.src;lightbox.hidden=false;lightbox.style.display='flex';document.body.style.overflow='hidden';}
 });
 lightbox.addEventListener('click',event=>{if(event.target===lightbox||event.target===lightboxClose)closePhotoLightbox();});
