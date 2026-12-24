@@ -169,6 +169,8 @@ body.admin-open{overflow:hidden}
 }
 #photoUploads .memory img:hover,#hero-zone #heroUploads .memory img:hover,#memoriesUploads .memory img:hover{filter:brightness(.96)}
 #photoDefaultPlaceholders .dad-silhouette img{cursor:zoom-in}
+#memories .art-two .memory-art-photo{display:block;width:100%;height:112px;object-fit:cover;object-position:center;border-radius:20px;cursor:zoom-in}
+@media(max-width:600px){#memories .art-two .memory-art-photo{height:100px}}
 @media(max-width:600px){
  #photoUploads,#hero-zone #heroUploads,#memoriesUploads{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  #photoUploads .memory img,#hero-zone #heroUploads .memory img,#memoriesUploads .memory img{height:170px!important;max-height:170px!important}
@@ -272,6 +274,12 @@ function renderSiteImages(){
  const photoItems=siteImages.filter(item=>item.section==='photo');
  const heroItems=siteImages.filter(item=>item.section==='hero');
  const galleryItems=siteImages.filter(item=>item.section==='gallery');
+ const memoriesCard=document.querySelector('#memories .art-two');
+ // Restore the original artwork first, so updates/removals never leave a stale photo.
+ if(memoriesCard&&!memoriesCard.querySelector('span')){
+  const oldImage=memoriesCard.querySelector('img');
+  if(oldImage){const icon=document.createElement('span');icon.textContent='🌅';oldImage.replaceWith(icon);}
+ }
  const placeholders=$('photoDefaultPlaceholders');
  const slots=placeholders.querySelectorAll('.dad-silhouette');
  const originalIcons=['👨‍👧','👨‍👦'];
@@ -293,12 +301,19 @@ function renderSiteImages(){
   card.appendChild(img);hero.appendChild(card);
  });
  hero.hidden=heroItems.length===0;
- galleryItems.forEach(item=>{
+ if(galleryItems.length&&memoriesCard){
+  const icon=memoriesCard.querySelector('span');
+  if(icon){
+   const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[0].data_url;img.alt='لحظه‌های فراموش‌نشدنی';img.loading='lazy';
+   icon.replaceWith(img);
+  }
+ }
+ galleryItems.slice(1).forEach(item=>{
   const card=document.createElement('div');card.className='memory';
   const img=document.createElement('img');img.src=item.data_url;img.alt='عکس گالری خاطرات';img.loading='lazy';
   card.appendChild(img);gallery.appendChild(card);
  });
- gallery.hidden=galleryItems.length===0;
+ gallery.hidden=gallery.children.length===0;
 }
 function renderAdminImageLists(){
  for(const section of ['photo','hero','gallery']){
@@ -346,7 +361,7 @@ lightboxClose.style.cssText='position:absolute;top:14px;right:20px;border:0;back
 lightbox.append(lightboxImage,lightboxClose);document.body.appendChild(lightbox);
 function closePhotoLightbox(){lightbox.hidden=true;lightbox.style.display='none';lightboxImage.removeAttribute('src');document.body.style.overflow='';}
 document.addEventListener('click',event=>{
- const image=event.target.closest('#photoUploads img, #hero-zone #heroUploads img, #memoriesUploads img, #photoDefaultPlaceholders .dad-silhouette img');
+ const image=event.target.closest('#photoUploads img, #hero-zone #heroUploads img, #memoriesUploads img, #memories .art-two .memory-art-photo, #photoDefaultPlaceholders .dad-silhouette img');
  if(image){lightboxImage.src=image.currentSrc||image.src;lightbox.hidden=false;lightbox.style.display='flex';document.body.style.overflow='hidden';}
 });
 lightbox.addEventListener('click',event=>{if(event.target===lightbox||event.target===lightboxClose)closePhotoLightbox();});
