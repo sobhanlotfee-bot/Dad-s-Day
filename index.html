@@ -150,7 +150,7 @@ let laughInterval=null;$('laughStart').addEventListener('click',()=>{if(laughInt
 const quotes=['خانواده یعنی جایی که همیشه برای هم جا داریم. 💛','قشنگ‌ترین خاطره‌ها با هم ساخته می‌شن. ✨','یک لبخند می‌تونه حال همه خونه رو عوض کنه. 😊','کنار هم بودن، خودش یک جشنه. 🎉','مهربونی، زبان مشترک همه اعضای خانواده است. 💙','بهترین تیم دنیا، همین خانواده ماست! 🏆'];$('newQuote').addEventListener('click',()=>{$('familyQuote').textContent=quotes[Math.floor(Math.random()*quotes.length)]});
 $('speakDad').addEventListener('click',()=>{if(!('speechSynthesis'in window)){$('recordStatus').textContent='گفتار در این مرورگر پشتیبانی نمی‌شود.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('بابای عزیزم، ممنونم که همیشه پناه و تکیه‌گاه منی. حضورت بزرگ‌ترین دلگرمی زندگی منه. دوستت دارم.');u.lang='fa-IR';u.rate=.88;speechSynthesis.speak(u)});
 $('stopSpeak').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel()});
-$('launchFireworks').addEventListener('click',()=>{$('fireworkStage').innerHTML='<span class="firework-burst">🎆</span><span class="firework-burst">✨</span><span class="firework-burst">🎇</span><p>روزت مبارک، قهرمان خانواده!</p>';setTimeout(()=>{$('fireworkStage').textContent='✨ جشن قشنگ خانواده ادامه داره! ✨'},5000)});
+
 })();
 </script>
 </body></html>
