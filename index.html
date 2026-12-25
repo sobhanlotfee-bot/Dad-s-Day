@@ -339,7 +339,9 @@ function renderSiteImages(){
  const audioItems=siteImages.filter(item=>item.section==='audio');
  const surpriseItems=siteImages.filter(item=>item.section==='surprise');
  const surpriseImage=$('surpriseImage');
- if(surpriseItems.length){surpriseImage.src=surpriseItems[surpriseItems.length-1].data_url;}else{surpriseImage.removeAttribute('src');}
+ const fallbackPhotoItems=siteImages.filter(item=>['photo','hero','gallery'].includes(item.section));
+ const giftPhoto=surpriseItems.length?surpriseItems[surpriseItems.length-1]:fallbackPhotoItems[fallbackPhotoItems.length-1];
+ if(giftPhoto){surpriseImage.src=giftPhoto.data_url;}else{surpriseImage.removeAttribute('src');}
  const voicePlayer=$('dadVoicePlayer'),voiceEmpty=$('voiceEmpty');
  const backgroundMusic=$('backgroundMusicPlayer');
  const backgroundItems=siteImages.filter(item=>item.section==='background_audio');
