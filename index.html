@@ -232,7 +232,7 @@ body.admin-open{overflow:hidden}
 
 /* Full-screen blue-heart celebration at the very end of the page */
 #blueHeartsEnd #blueHeartsButton{background:linear-gradient(120deg,#087fd0,#35b9ef)!important;color:#fff!important}
-#blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:transparent;display:block;pointer-events:none}
+#blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:transparent;display:block;pointer-events:none;touch-action:pan-y}
 #blueHeartsOverlay[hidden]{display:none}
 #closeBlueHearts{pointer-events:auto;position:absolute;z-index:2;top:14px;right:18px;width:48px;height:48px;border:0;border-radius:50%;background:#087fcf;color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #087fcf44}
 #blueHeartsSky{position:absolute;inset:0;overflow:hidden}
@@ -483,18 +483,17 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
  const sky=document.getElementById('blueHeartsSky');
  const close=document.getElementById('closeBlueHearts');
  if(!button||!overlay||!sky||!close)return;
- function closeHearts(){overlay.hidden=true;sky.replaceChildren();document.body.style.overflow='';}
+ function closeHearts(){overlay.hidden=true;sky.replaceChildren();}
  function showHeartBatch(){
   sky.replaceChildren();
   overlay.hidden=false;
-  document.body.style.overflow='hidden';
   for(let i=0;i<45;i++){
    const heart=document.createElement('span');
    heart.className='blue-falling-heart';
    heart.textContent=i%3===0?'💙':'♥';
-   heart.style.setProperty('--heart-left',(1+i*2.18)%100+'%');
+   heart.style.setProperty('--heart-left',(1+(i*97.3)%97)+'%');
    heart.style.setProperty('--fall-time',(5.5+(i%5)*0.45)+'s');
-   heart.style.setProperty('--fall-delay',(i*0.09)+'s');
+   heart.style.setProperty('--fall-delay',(i*0.11)+'s');
    heart.style.setProperty('--heart-drift',((i%2===0?1:-1)*(18+(i%5)*12))+'px');
    heart.style.fontSize=(25+(i%5)*8)+'px';
    heart.addEventListener('animationend',()=>heart.remove(),{once:true});
