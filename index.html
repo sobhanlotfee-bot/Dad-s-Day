@@ -344,7 +344,7 @@ function renderSiteImages(){
  const backgroundMusic=$('backgroundMusicPlayer');
  const backgroundItems=siteImages.filter(item=>item.section==='background_audio');
  const nextBackgroundSource=backgroundItems.length?backgroundItems[backgroundItems.length-1].data_url:'./Ragheb%20-%20Pedar%20Remix%20(320).mp3';
- backgroundMusic.loop=true;backgroundMusic.volume=0.4;
+ backgroundMusic.loop=false;backgroundMusic.volume=0.4;
  if(backgroundMusic.getAttribute('src')!==nextBackgroundSource){
   backgroundMusic.src=nextBackgroundSource;backgroundMusic.load();
   if(backgroundMusic.dataset.siteEntered==='true')setTimeout(resumeBackgroundMusic,300);
@@ -450,6 +450,13 @@ $('uploadBackgroundAudio').addEventListener('click',()=>uploadSiteImage('backgro
 
 // Pause the background track while Dad's personal voice message is playing.
 const voiceForMusic=$('dadVoicePlayer'),backgroundForVoice=$('backgroundMusicPlayer');
+backgroundForVoice.loop=false;
+backgroundForVoice.addEventListener('ended',()=>{
+ if(backgroundForVoice.dataset.siteEntered==='true'&&voiceForMusic.paused){
+  try{backgroundForVoice.currentTime=0;}catch(error){}
+  const restart=backgroundForVoice.play();if(restart&&typeof restart.catch==='function')restart.catch(()=>{});
+ }
+});
 voiceForMusic.addEventListener('play',()=>backgroundForVoice.pause());
 function resumeBackgroundAfterVoice(){if(voiceForMusic.paused)setTimeout(resumeBackgroundMusic,180);}
 voiceForMusic.addEventListener('pause',resumeBackgroundAfterVoice);
