@@ -234,7 +234,6 @@ body.admin-open{overflow:hidden}
 #blueHeartsEnd #blueHeartsButton{background:linear-gradient(120deg,#087fd0,#35b9ef)!important;color:#fff!important}
 #blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:transparent;display:block;pointer-events:none;touch-action:pan-y}
 #blueHeartsOverlay[hidden]{display:none}
-#closeBlueHearts{pointer-events:auto;position:absolute;z-index:2;top:14px;right:18px;width:48px;height:48px;border:0;border-radius:50%;background:#087fcf;color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #087fcf44}
 #blueHeartsSky{position:absolute;inset:0;overflow:hidden}
 .blue-falling-heart{position:absolute;top:-14vh;color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(24px,4vw,48px);line-height:1;text-shadow:0 5px 14px #168fe044;animation:blueHeartFall var(--fall-time,7s) linear 1 forwards;animation-delay:var(--fall-delay,0s);left:var(--heart-left,50%);opacity:.9;user-select:none;pointer-events:none}
 @keyframes blueHeartFall{0%{transform:translate3d(0,-12vh,0) rotate(-18deg) scale(.8);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--heart-drift,30px),115vh,0) rotate(28deg) scale(1.15);opacity:0}}
@@ -273,7 +272,6 @@ body.admin-open{overflow:hidden}
  <button id="blueHeartsButton" class="btn" type="button" style="background:linear-gradient(120deg,#087fd0,#35b9ef);box-shadow:0 10px 28px #168ed055;padding:14px 30px;font-size:1.05rem">💙 باران قلب‌های آبی 💙</button>
 </section>
 <div id="blueHeartsOverlay" hidden aria-label="قلب‌های آبی در تمام صفحه">
- <button id="closeBlueHearts" type="button" aria-label="بستن">×</button>
  <div id="blueHeartsSky" aria-hidden="true"></div>
 </div>
 <div id="adminModal" class="admin-modal" hidden><div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><button id="closeAdminModal" class="admin-close" type="button" aria-label="بستن">×</button><h3 id="adminTitle" style="margin:0 0 12px">پنل مدیریت سایت</h3><div id="adminLogin"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت" aria-label="رمز مدیریت"><button class="btn" id="enableAdmin" type="button" style="width:100%;margin-top:10px">ورود</button></div><div id="adminControls" hidden><p class="hint">فایل‌های بارگذاری‌شده برای همه بازدیدکنندگان نمایش داده می‌شوند.</p><div class="feature-panel" style="padding:14px;margin:12px 0"><b>پیام صوتی برای بابا</b><input id="audioUpload" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/ogg,audio/webm,audio/aac,audio/x-m4a" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadAudio" type="button">بارگذاری پیام صوتی</button><div id="adminAudioList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>عکس سورپرایز هدیه</b><p>عکس نمایش تمام‌صفحه هنگام باز کردن هدیه.</p><input id="surpriseUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadSurprise" type="button">ذخیره عکس سورپرایز</button><div id="adminSurpriseList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>گالری خاطرات</b><input id="galleryUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadGallery" type="button">افزودن عکس به گالری خاطرات</button><div id="adminGalleryList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>قاب خاطرات</b><input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadPhoto" type="button">افزودن عکس به قاب خاطرات</button><div id="adminPhotoList"></div></div><div class="feature-panel" style="padding:14px;margin:12px 0"><b>قهرمان زندگی من</b><input id="heroUpload" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;margin:10px 0"><button class="btn" id="uploadHero" type="button">افزودن عکس به قهرمان زندگی من</button><div id="adminHeroList"></div></div><button class="btn ghost" id="disableAdmin" type="button">خروج از مدیریت</button></div><div class="status" id="adminStatus" role="status" style="margin-top:10px"></div></div></div>
@@ -481,28 +479,26 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
  const button=document.getElementById('blueHeartsButton');
  const overlay=document.getElementById('blueHeartsOverlay');
  const sky=document.getElementById('blueHeartsSky');
- const close=document.getElementById('closeBlueHearts');
- if(!button||!overlay||!sky||!close)return;
- function closeHearts(){overlay.hidden=true;sky.replaceChildren();}
+ if(!button||!overlay||!sky)return;
  function showHeartBatch(){
   sky.replaceChildren();
   overlay.hidden=false;
   for(let i=0;i<45;i++){
    const heart=document.createElement('span');
+   const lane=i%15;
+   const wave=Math.floor(i/15);
    heart.className='blue-falling-heart';
    heart.textContent=i%3===0?'💙':'♥';
-   heart.style.setProperty('--heart-left',(1+i*2.18)%98+'%');
+   heart.style.setProperty('--heart-left',((lane+0.5)/15*100 + wave*1.1)%100+'%');
    heart.style.setProperty('--fall-time',(5.5+(i%5)*0.45)+'s');
-   heart.style.setProperty('--fall-delay',(i*0.11)+'s');
+   heart.style.setProperty('--fall-delay',(wave*1.9+lane*0.12)+'s');
    heart.style.setProperty('--heart-drift',((i%2===0?1:-1)*(18+(i%5)*12))+'px');
-   heart.style.fontSize=(25+(i%5)*8)+'px';
+   heart.style.fontSize=(25+(i%5)*5)+'px';
    heart.addEventListener('animationend',()=>heart.remove(),{once:true});
    sky.appendChild(heart);
   }
  }
  button.addEventListener('click',showHeartBatch);
- close.addEventListener('click',closeHearts);
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!overlay.hidden)closeHearts();});
 })();
 </script>
 </body></html>
