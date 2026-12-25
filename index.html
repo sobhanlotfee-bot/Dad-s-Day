@@ -377,7 +377,7 @@ async function uploadSiteImage(section){
  }catch(error){adminStatus.textContent=error.message||'ذخیره عکس انجام نشد.';}finally{button.disabled=false;}
 }
 async function deleteSiteImage(id,button){
- if(!adminToken)return;if(!confirm('این عکس از سایت حذف شود؟'))return;button.disabled=true;
+ if(!adminToken)return;if(!confirm('این فایل از سایت حذف شود؟'))return;button.disabled=true;
  try{const response=await fetch(API+'/admin/site-images/'+encodeURIComponent(id),{method:'DELETE',headers:{'X-Admin-Token':adminToken}});const result=await response.json();if(!response.ok)throw new Error(result.error||'حذف عکس انجام نشد.');adminStatus.textContent='عکس حذف شد.';await loadSiteImages();}
  catch(error){adminStatus.textContent=error.message||'حذف عکس انجام نشد.';button.disabled=false;}
 }
