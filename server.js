@@ -83,13 +83,14 @@ app.post("/admin/site-images", async (req, res) => {
   }
   const section = req.body.section;
   const dataUrl = req.body.dataUrl;
-  if (!["photo", "hero", "gallery", "audio", "surprise"].includes(section) || typeof dataUrl !== "string") {
+  if (!["photo", "hero", "gallery", "audio", "background_audio", "surprise"].includes(section) || typeof dataUrl !== "string") {
     return res.status(400).json({ error: "اطلاعات فایل معتبر نیست." });
   }
-  const match = section === "audio"
+  const isAudio = section === "audio" || section === "background_audio";
+  const match = isAudio
     ? dataUrl.match(/^data:audio\/(mpeg|mp4|wav|x-wav|ogg|webm|aac|x-m4a);base64,([A-Za-z0-9+/]+=*)$/)
     : dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
-  if (!match) return res.status(400).json({ error: section === "audio" ? "فرمت صوتی پشتیبانی‌نشده است." : "فقط عکس JPG، PNG یا WebP قابل قبول است." });
+  if (!match) return res.status(400).json({ error: isAudio ? "فرمت صوتی پشتیبانی‌نشده است." : "فقط عکس JPG، PNG یا WebP قابل قبول است." });
   const fileBytes = Buffer.from(match[2], "base64");
   if (!fileBytes.length || fileBytes.length > 5 * 1024 * 1024) {
     return res.status(413).json({ error: "حجم هر فایل باید حداکثر ۵ مگابایت باشد." });
@@ -101,7 +102,7 @@ app.post("/admin/site-images", async (req, res) => {
       "INSERT INTO site_images (section, data_url) VALUES ($1, $2) RETURNING id, section, data_url, created_at",
       [section, dataUrl]
     );
-    if (section === "audio" || section === "surprise") {
+    if (section === "audio" || section === "background_audio" || section === "surprise") {
       await client.query("DELETE FROM site_images WHERE section = $1 AND id <> $2", [section, result.rows[0].id]);
     }
     await client.query("COMMIT");
@@ -209,7 +210,7 @@ async function start() {
     )
   `);
   await pool.query("ALTER TABLE site_images DROP CONSTRAINT IF EXISTS site_images_section_check");
-  await pool.query("ALTER TABLE site_images ADD CONSTRAINT site_images_section_check CHECK (section IN ('photo', 'hero', 'gallery', 'audio', 'surprise'))");
+  await pool.query("ALTER TABLE site_images ADD CONSTRAINT site_images_section_check CHECK (section IN ('photo', 'hero', 'gallery', 'audio', 'background_audio', 'surprise'))");
   const port = process.env.PORT || 10000;
   app.listen(port, "0.0.0.0", () => console.log(`Dad's Day API listening on ${port}`));
 }
