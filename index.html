@@ -236,7 +236,7 @@ body.admin-open{overflow:hidden}
 #blueHeartsOverlay[hidden]{display:none}
 #closeBlueHearts{pointer-events:auto;position:absolute;z-index:2;top:14px;right:18px;width:48px;height:48px;border:0;border-radius:50%;background:#087fcf;color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #087fcf44}
 #blueHeartsSky{position:absolute;inset:0;overflow:hidden}
-.blue-falling-heart{position:absolute;top:-14vh;color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(24px,4vw,48px);line-height:1;text-shadow:0 5px 14px #168fe044;animation:blueHeartFall var(--fall-time,7s) linear infinite;animation-delay:var(--fall-delay,0s);left:var(--heart-left,50%);opacity:.9;user-select:none}
+.blue-falling-heart{position:absolute;top:-14vh;color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(24px,4vw,48px);line-height:1;text-shadow:0 5px 14px #168fe044;animation:blueHeartFall var(--fall-time,7s) linear 1 forwards;animation-delay:var(--fall-delay,0s);left:var(--heart-left,50%);opacity:.9;user-select:none;pointer-events:none}
 @keyframes blueHeartFall{0%{transform:translate3d(0,-12vh,0) rotate(-18deg) scale(.8);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--heart-drift,30px),115vh,0) rotate(28deg) scale(1.15);opacity:0}}
 @media(prefers-reduced-motion:reduce){.blue-falling-heart{animation-duration:12s}}
 </style>
@@ -483,19 +483,25 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
  const sky=document.getElementById('blueHeartsSky');
  const close=document.getElementById('closeBlueHearts');
  if(!button||!overlay||!sky||!close)return;
- for(let i=0;i<34;i++){
-  const heart=document.createElement('span');
-  heart.className='blue-falling-heart';
-  heart.textContent=i%3===0?'💙':'♥';
-  heart.style.setProperty('--heart-left',(i*2.941)+'%');
-  heart.style.setProperty('--fall-time',(5.5+(i%7)*0.55)+'s');
-  heart.style.setProperty('--fall-delay',(-((i%11)*0.62))+'s');
-  heart.style.setProperty('--heart-drift',((i%2===0?1:-1)*(18+(i%5)*12))+'px');
-  heart.style.fontSize=(25+(i%5)*8)+'px';
-  sky.appendChild(heart);
+ function closeHearts(){overlay.hidden=true;sky.replaceChildren();document.body.style.overflow='';}
+ function showHeartBatch(){
+  sky.replaceChildren();
+  overlay.hidden=false;
+  document.body.style.overflow='hidden';
+  for(let i=0;i<24;i++){
+   const heart=document.createElement('span');
+   heart.className='blue-falling-heart';
+   heart.textContent=i%3===0?'💙':'♥';
+   heart.style.setProperty('--heart-left',(2+i*4)%100+'%');
+   heart.style.setProperty('--fall-time',(5.5+(i%5)*0.45)+'s');
+   heart.style.setProperty('--fall-delay',(i*0.09)+'s');
+   heart.style.setProperty('--heart-drift',((i%2===0?1:-1)*(18+(i%5)*12))+'px');
+   heart.style.fontSize=(25+(i%5)*8)+'px';
+   heart.addEventListener('animationend',()=>heart.remove(),{once:true});
+   sky.appendChild(heart);
+  }
  }
- function closeHearts(){overlay.hidden=true;document.body.style.overflow='';}
- button.addEventListener('click',()=>{overlay.hidden=false;document.body.style.overflow='hidden';});
+ button.addEventListener('click',showHeartBatch);
  close.addEventListener('click',closeHearts);
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!overlay.hidden)closeHearts();});
 })();
