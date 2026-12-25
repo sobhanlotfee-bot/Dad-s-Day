@@ -235,8 +235,8 @@ body.admin-open{overflow:hidden}
 #blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:transparent;display:block;pointer-events:none;touch-action:pan-y}
 #blueHeartsOverlay[hidden]{display:none}
 #blueHeartsSky{position:absolute;inset:0;overflow:hidden}
-.blue-falling-heart{position:absolute;top:-14vh;color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(24px,4vw,48px);line-height:1;text-shadow:0 5px 14px #168fe044;animation:blueHeartFall var(--fall-time,7s) linear 1 forwards;animation-delay:var(--fall-delay,0s);left:var(--heart-left,50%);opacity:.9;user-select:none;pointer-events:none}
-@keyframes blueHeartFall{0%{transform:translate3d(0,-12vh,0) rotate(-18deg) scale(.8);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--heart-drift,30px),115vh,0) rotate(28deg) scale(1.15);opacity:0}}
+.blue-falling-heart{position:absolute;top:0;left:var(--heart-left);color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(7px,2vw,22px);line-height:1;text-shadow:0 2px 6px #168fe044;animation:blueHeartFall 7s linear 1 forwards;opacity:1;user-select:none;pointer-events:none;white-space:nowrap}
+@keyframes blueHeartFall{0%{transform:translate3d(-50%,-100%,0);opacity:1}100%{transform:translate3d(-50%,100vh,0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.blue-falling-heart{animation-duration:12s}}
 </style>
 </head>
@@ -485,15 +485,9 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
   overlay.hidden=false;
   for(let i=0;i<45;i++){
    const heart=document.createElement('span');
-   const lane=i%15;
-   const wave=Math.floor(i/15);
    heart.className='blue-falling-heart';
-   heart.textContent=i%3===0?'💙':'♥';
-   heart.style.setProperty('--heart-left',((lane+0.5)/15*100 + wave*1.1)%100+'%');
-   heart.style.setProperty('--fall-time',(5.5+(i%5)*0.45)+'s');
-   heart.style.setProperty('--fall-delay',(wave*1.9+lane*0.12)+'s');
-   heart.style.setProperty('--heart-drift',((i%2===0?1:-1)*(18+(i%5)*12))+'px');
-   heart.style.fontSize=(25+(i%5)*5)+'px';
+   heart.textContent='💙';
+   heart.style.setProperty('--heart-left',((i+0.5)/45*100)+'%');
    heart.addEventListener('animationend',()=>heart.remove(),{once:true});
    sky.appendChild(heart);
   }
