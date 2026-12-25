@@ -488,11 +488,11 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
   sky.replaceChildren();
   overlay.hidden=false;
   document.body.style.overflow='hidden';
-  for(let i=0;i<24;i++){
+  for(let i=0;i<45;i++){
    const heart=document.createElement('span');
    heart.className='blue-falling-heart';
    heart.textContent=i%3===0?'💙':'♥';
-   heart.style.setProperty('--heart-left',(2+i*4)%100+'%');
+   heart.style.setProperty('--heart-left',(1+i*2.18)%100+'%');
    heart.style.setProperty('--fall-time',(5.5+(i%5)*0.45)+'s');
    heart.style.setProperty('--fall-delay',(i*0.09)+'s');
    heart.style.setProperty('--heart-drift',((i%2===0?1:-1)*(18+(i%5)*12))+'px');
