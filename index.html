@@ -483,15 +483,26 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
  function showHeartBatch(){
   sky.replaceChildren();
   overlay.hidden=false;
-  for(let i=0;i<90;i++){
+  const count=45;
+  const delays=[];
+  let nextDelay=0;
+  for(let i=0;i<count;i++){
+   nextDelay+=0.45+Math.random()*0.55;
+   delays.push(nextDelay);
+  }
+  for(let i=delays.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [delays[i],delays[j]]=[delays[j],delays[i]];
+  }
+  for(let i=0;i<count;i++){
    const heart=document.createElement('span');
    heart.className='blue-falling-heart';
    heart.textContent='💙';
    heart.style.setProperty('--heart-left',(Math.random()*100)+'%');
    const sizes=[11,14,18,23,29,36,43];
    heart.style.setProperty('--heart-size',sizes[Math.floor(Math.random()*sizes.length)]+'px');
-   heart.style.setProperty('--heart-duration',(4.5+Math.random()*5)+'s');
-   heart.style.setProperty('--heart-delay',(Math.random()*9)+'s');
+   heart.style.setProperty('--heart-duration',(5+Math.random()*4)+'s');
+   heart.style.setProperty('--heart-delay',delays[i].toFixed(2)+'s');
    heart.addEventListener('animationend',()=>heart.remove(),{once:true});
    sky.appendChild(heart);
   }
