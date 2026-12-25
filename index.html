@@ -392,35 +392,22 @@ function renderSiteImages(){
   card.appendChild(img);hero.appendChild(card);
  });
  hero.hidden=heroItems.length===0;
- if(galleryItems.length>2&&memoriesCard){
-  const icon=memoriesCard.querySelector('span');
+ const galleryCards=[
+  [homeMemoryCard,'خانه یعنی کنار هم'],
+  [memoriesCard,'لحظه‌های فراموش‌نشدنی'],
+  [heroMemoryCard,'قهرمان همیشگی'],
+  [adventureCard,'ماجراجویی‌های دونفره']
+ ];
+ galleryCards.forEach(([card,alt],index)=>{
+  const item=galleryItems[index];
+  if(!card||!item)return;
+  const icon=card.querySelector('span');
   if(icon){
-   const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[0].data_url;img.alt='لحظه‌های فراموش‌نشدنی';img.loading='lazy';
+   const img=document.createElement('img');img.className='memory-art-photo';img.src=item.data_url;img.alt=alt;img.loading='lazy';
    icon.replaceWith(img);
   }
- }
- if(galleryItems.length&&homeMemoryCard){
-  const icon=homeMemoryCard.querySelector('span');
-  if(icon){
-   const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[galleryItems.length-1].data_url;img.alt='خانه یعنی کنار هم';img.loading='lazy';
-   icon.replaceWith(img);
-  }
- }
- if(galleryItems.length>1&&heroMemoryCard){
-  const icon=heroMemoryCard.querySelector('span');
-  if(icon){
-   const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[galleryItems.length-2].data_url;img.alt='قهرمان همیشگی';img.loading='lazy';
-   icon.replaceWith(img);
-  }
- }
- if(galleryItems.length>3&&adventureCard){
-  const icon=adventureCard.querySelector('span');
-  if(icon){
-   const img=document.createElement('img');img.className='memory-art-photo';img.src=galleryItems[1].data_url;img.alt='ماجراجویی‌های دونفره';img.loading='lazy';
-   icon.replaceWith(img);
-  }
- }
- galleryItems.slice(2,-2).forEach(item=>{
+ });
+ galleryItems.slice(4).forEach(item=>{
   const card=document.createElement('div');card.className='memory';
   const img=document.createElement('img');img.src=item.data_url;img.alt='عکس گالری خاطرات';img.loading='lazy';
   card.appendChild(img);gallery.appendChild(card);
