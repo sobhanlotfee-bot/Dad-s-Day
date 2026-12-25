@@ -83,24 +83,35 @@ app.post("/admin/site-images", async (req, res) => {
   }
   const section = req.body.section;
   const dataUrl = req.body.dataUrl;
-  if (!["photo", "hero", "gallery"].includes(section) || typeof dataUrl !== "string") {
-    return res.status(400).json({ error: "اطلاعات عکس معتبر نیست." });
+  if (!["photo", "hero", "gallery", "audio"].includes(section) || typeof dataUrl !== "string") {
+    return res.status(400).json({ error: "اطلاعات فایل معتبر نیست." });
   }
-  const match = dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
-  if (!match) return res.status(400).json({ error: "فقط عکس JPG، PNG یا WebP قابل قبول است." });
-  const imageBytes = Buffer.from(match[2], "base64");
-  if (!imageBytes.length || imageBytes.length > 5 * 1024 * 1024) {
-    return res.status(413).json({ error: "حجم هر عکس باید حداکثر ۵ مگابایت باشد." });
+  const match = section === "audio"
+    ? dataUrl.match(/^data:audio\/(mpeg|mp4|wav|x-wav|ogg|webm|aac|x-m4a);base64,([A-Za-z0-9+/]+=*)$/)
+    : dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
+  if (!match) return res.status(400).json({ error: section === "audio" ? "فرمت صوتی پشتیبانی‌نشده است." : "فقط عکس JPG، PNG یا WebP قابل قبول است." });
+  const fileBytes = Buffer.from(match[2], "base64");
+  if (!fileBytes.length || fileBytes.length > 5 * 1024 * 1024) {
+    return res.status(413).json({ error: "حجم هر فایل باید حداکثر ۵ مگابایت باشد." });
   }
+  const client = await pool.connect();
   try {
-    const result = await pool.query(
+    await client.query("BEGIN");
+    const result = await client.query(
       "INSERT INTO site_images (section, data_url) VALUES ($1, $2) RETURNING id, section, data_url, created_at",
       [section, dataUrl]
     );
+    if (section === "audio") {
+      await client.query("DELETE FROM site_images WHERE section = 'audio' AND id <> $1", [result.rows[0].id]);
+    }
+    await client.query("COMMIT");
     res.status(201).json(result.rows[0]);
   } catch (error) {
-    console.error("site image write failed", error);
-    res.status(503).json({ error: "ذخیره عکس موقتاً ممکن نیست." });
+    await client.query("ROLLBACK");
+    console.error("site media write failed", error);
+    res.status(503).json({ error: "ذخیره فایل موقتاً ممکن نیست." });
+  } finally {
+    client.release();
   }
 });
 
@@ -198,7 +209,7 @@ async function start() {
     )
   `);
   await pool.query("ALTER TABLE site_images DROP CONSTRAINT IF EXISTS site_images_section_check");
-  await pool.query("ALTER TABLE site_images ADD CONSTRAINT site_images_section_check CHECK (section IN ('photo', 'hero', 'gallery'))");
+  await pool.query("ALTER TABLE site_images ADD CONSTRAINT site_images_section_check CHECK (section IN ('photo', 'hero', 'gallery', 'audio'))");
   const port = process.env.PORT || 10000;
   app.listen(port, "0.0.0.0", () => console.log(`Dad's Day API listening on ${port}`));
 }
