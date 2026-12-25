@@ -308,8 +308,17 @@ let adminToken='';
 let siteImages=[];
 const adminModal=$('adminModal');
 const adminStatus=$('adminStatus');
-function openAdmin(){adminModal.hidden=false;document.body.classList.add('admin-open');if(adminToken){$('adminLogin').hidden=true;$('adminControls').hidden=false;}else{$('adminLogin').hidden=false;$('adminControls').hidden=true;setTimeout(()=>$('adminPassword').focus(),50);}}
-function closeAdmin(){adminModal.hidden=true;document.body.classList.remove('admin-open');}
+function resumeBackgroundMusic(){
+ const music=$('backgroundMusicPlayer'),voice=$('dadVoicePlayer');
+ if(!music||music.dataset.siteEntered!=='true'||(voice&&!voice.paused))return;
+ if(!music.getAttribute('src'))music.src='./Ragheb%20-%20Pedar%20Remix%20(320).mp3';
+ music.loop=true;music.volume=0.4;
+ if(music.paused){const attempt=music.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});}
+}
+function openAdmin(){adminModal.hidden=false;document.body.classList.add('admin-open');if(adminToken){$('adminLogin').hidden=true;$('adminControls').hidden=false;}else{$('adminLogin').hidden=false;$('adminControls').hidden=true;setTimeout(()=>$('adminPassword').focus(),50);}setTimeout(resumeBackgroundMusic,250);}
+function closeAdmin(){adminModal.hidden=true;document.body.classList.remove('admin-open');setTimeout(resumeBackgroundMusic,150);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(resumeBackgroundMusic,250);});
+window.addEventListener('focus',()=>setTimeout(resumeBackgroundMusic,250));
 $('adminTrigger').addEventListener('click',openAdmin);
 $('closeAdminModal').addEventListener('click',closeAdmin);
 adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdmin();});
@@ -334,7 +343,12 @@ function renderSiteImages(){
  const voicePlayer=$('dadVoicePlayer'),voiceEmpty=$('voiceEmpty');
  const backgroundMusic=$('backgroundMusicPlayer');
  const backgroundItems=siteImages.filter(item=>item.section==='background_audio');
- if(backgroundItems.length){backgroundMusic.loop=true;backgroundMusic.src=backgroundItems[backgroundItems.length-1].data_url;}else{backgroundMusic.pause();backgroundMusic.src='./Ragheb%20-%20Pedar%20Remix%20(320).mp3';backgroundMusic.load();}
+ const nextBackgroundSource=backgroundItems.length?backgroundItems[backgroundItems.length-1].data_url:'./Ragheb%20-%20Pedar%20Remix%20(320).mp3';
+ backgroundMusic.loop=true;backgroundMusic.volume=0.4;
+ if(backgroundMusic.getAttribute('src')!==nextBackgroundSource){
+  backgroundMusic.src=nextBackgroundSource;backgroundMusic.load();
+  if(backgroundMusic.dataset.siteEntered==='true')setTimeout(resumeBackgroundMusic,300);
+ }
  if(audioItems.length){
   voicePlayer.loop=false;
   voicePlayer.src=audioItems[audioItems.length-1].data_url;
@@ -450,14 +464,10 @@ $('uploadBackgroundAudio').addEventListener('click',()=>uploadSiteImage('backgro
 // Pause the background track while Dad's personal voice message is playing.
 const voiceForMusic=$('dadVoicePlayer'),backgroundForVoice=$('backgroundMusicPlayer');
 voiceForMusic.addEventListener('play',()=>backgroundForVoice.pause());
-function resumeBackgroundAfterVoice(){
- if(backgroundForVoice.dataset.siteEntered==='true'&&backgroundForVoice.src&&voiceForMusic.paused){
-  const playback=backgroundForVoice.play();
-  if(playback&&typeof playback.catch==='function')playback.catch(()=>{});
- }
-}
+function resumeBackgroundAfterVoice(){if(voiceForMusic.paused)setTimeout(resumeBackgroundMusic,180);}
 voiceForMusic.addEventListener('pause',resumeBackgroundAfterVoice);
 voiceForMusic.addEventListener('ended',resumeBackgroundAfterVoice);
+backgroundForVoice.addEventListener('pause',()=>{if(backgroundForVoice.dataset.siteEntered==='true'&&voiceForMusic.paused)setTimeout(resumeBackgroundMusic,350);});
 $('uploadPhoto').addEventListener('click',()=>uploadSiteImage('photo'));
 $('uploadHero').addEventListener('click',()=>uploadSiteImage('hero'));
 $('uploadGallery').addEventListener('click',()=>uploadSiteImage('gallery'));
