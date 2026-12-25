@@ -232,9 +232,9 @@ body.admin-open{overflow:hidden}
 
 /* Full-screen blue-heart celebration at the very end of the page */
 #blueHeartsEnd #blueHeartsButton{background:linear-gradient(120deg,#087fd0,#35b9ef)!important;color:#fff!important}
-#blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff 0%,#e7f7ff 58%,#bfe8ff 100%);display:block}
+#blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:transparent;display:block;pointer-events:none}
 #blueHeartsOverlay[hidden]{display:none}
-#closeBlueHearts{position:absolute;z-index:2;top:14px;right:18px;width:48px;height:48px;border:0;border-radius:50%;background:#087fcf;color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #087fcf44}
+#closeBlueHearts{pointer-events:auto;position:absolute;z-index:2;top:14px;right:18px;width:48px;height:48px;border:0;border-radius:50%;background:#087fcf;color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #087fcf44}
 #blueHeartsSky{position:absolute;inset:0;overflow:hidden}
 .blue-falling-heart{position:absolute;top:-14vh;color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(24px,4vw,48px);line-height:1;text-shadow:0 5px 14px #168fe044;animation:blueHeartFall var(--fall-time,7s) linear infinite;animation-delay:var(--fall-delay,0s);left:var(--heart-left,50%);opacity:.9;user-select:none}
 @keyframes blueHeartFall{0%{transform:translate3d(0,-12vh,0) rotate(-18deg) scale(.8);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--heart-drift,30px),115vh,0) rotate(28deg) scale(1.15);opacity:0}}
