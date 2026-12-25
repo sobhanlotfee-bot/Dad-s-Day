@@ -235,8 +235,8 @@ body.admin-open{overflow:hidden}
 #blueHeartsOverlay{position:fixed;inset:0;z-index:200000;overflow:hidden;background:transparent;display:block;pointer-events:none;touch-action:pan-y}
 #blueHeartsOverlay[hidden]{display:none}
 #blueHeartsSky{position:absolute;inset:0;overflow:hidden}
-.blue-falling-heart{position:absolute;top:0;left:var(--heart-left);color:#168fe0;font-family:Arial,sans-serif;font-size:clamp(5px,1.25vw,15px);line-height:1;text-shadow:0 2px 6px #168fe044;animation:blueHeartFall 7s linear 1 both;animation-delay:var(--heart-delay,0s);opacity:0;user-select:none;pointer-events:none;white-space:nowrap}
-@keyframes blueHeartFall{0%{transform:translate3d(-50%,-100%,0);opacity:0}5%{opacity:1}100%{transform:translate3d(-50%,100vh,0);opacity:1}}
+.blue-falling-heart{position:absolute;top:0;left:var(--heart-left);color:#168fe0;font-family:Arial,sans-serif;font-size:var(--heart-size,20px);line-height:1;text-shadow:0 2px 7px #168fe055;animation:blueHeartFall var(--heart-duration,7s) linear 1 both;opacity:0;user-select:none;pointer-events:none;white-space:nowrap}
+@keyframes blueHeartFall{0%{transform:translate3d(-50%,-110%,0);opacity:0}3%{opacity:1}100%{transform:translate3d(-50%,105vh,0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.blue-falling-heart{animation-duration:12s}}
 </style>
 </head>
@@ -483,12 +483,15 @@ const quotes=['خانواده یعنی جایی که همیشه برای هم ج
  function showHeartBatch(){
   sky.replaceChildren();
   overlay.hidden=false;
-  for(let i=0;i<60;i++){
+  for(let i=0;i<90;i++){
    const heart=document.createElement('span');
    heart.className='blue-falling-heart';
    heart.textContent='💙';
-   heart.style.setProperty('--heart-left',((i+0.5)/60*100)+'%');
-   heart.style.setProperty('--heart-delay',((i%15)*0.12+Math.floor(i/15)*0.4)+'s');
+   const jitter=(Math.random()-0.5)*0.45;
+   heart.style.setProperty('--heart-left',(((i+0.5+jitter)/90)*100)+'%');
+   const size=[12,15,18,22,27,32][i%6];
+   heart.style.setProperty('--heart-size',size+'px');
+   heart.style.setProperty('--heart-duration',(5.5+(i%8)*0.45)+'s');
    heart.addEventListener('animationend',()=>heart.remove(),{once:true});
    sky.appendChild(heart);
   }
